@@ -19,7 +19,9 @@ from datetime import datetime, timezone
 HOST = "surface.soheil.best"
 BASE = f"https://{HOST}"
 KEY = "9bf6641ef2c142c0c4428768dccb1dc2"
-URLS = [f"{BASE}/", f"{BASE}/fa/", f"{BASE}/sitemap.xml"]
+URLS = [f"{BASE}/", f"{BASE}/fa/",
+        f"{BASE}/hold-keys/", f"{BASE}/fa/hold-keys/",
+        f"{BASE}/sitemap.xml"]
 
 STATE_DIR = "/root/surface-type-cover-fix/.state"
 STATE = os.path.join(STATE_DIR, "indexnow.json")
