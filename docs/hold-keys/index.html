@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surface Keyboard Types Only When You Hold the Keys — Cause and Fix</title>
+<meta name="description" content="If your Surface Type Cover only registers a keystroke when you hold the key down for about a second, the keyboard is fine. It is the Windows FilterKeys SlowKeys accessibility delay. Here is the exact setting, how to check it, and how to turn it off.">
+<meta name="keywords" content="surface keyboard only types when holding keys, keyboard requires holding keys, slowkeys, filterkeys, surface type cover slow typing, keys need to be held down windows 11">
+<link rel="canonical" href="https://surface.soheil.best/hold-keys/">
+<link rel="alternate" hreflang="en" href="https://surface.soheil.best/hold-keys/">
+<link rel="alternate" hreflang="x-default" href="https://surface.soheil.best/hold-keys/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Surface keyboard types only when you hold the keys — cause and fix">
+<meta property="og:description" content="It is the FilterKeys SlowKeys delay, not broken hardware. The exact setting and how to turn it off.">
+<meta property="og:url" content="https://surface.soheil.best/hold-keys/">
+<meta property="og:image" content="https://surface.soheil.best/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{--bg:#fbfbfd;--fg:#14161a;--muted:#5c6470;--line:#e3e6ec;--accent:#0b6bcb;
+        --accent-soft:#eaf2fd;--ok:#0f7a4a;--card:#fff;
+        --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  @media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e8ebf0;--muted:#98a2b3;
+    --line:#242a34;--accent:#6cb0ff;--accent-soft:#16243a;--ok:#4ad295;--card:#141920}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+       font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  header{padding:18px 0;border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .brand{font-weight:700}
+  nav a{color:var(--accent);text-decoration:none;font-size:14px;margin-inline-start:16px}
+  h1{font-size:clamp(24px,4vw,34px);line-height:1.28;letter-spacing:-.02em;margin:34px 0 14px}
+  h2{font-size:clamp(19px,3vw,23px);margin:42px 0 12px;line-height:1.35}
+  p{margin:0 0 15px}
+  .lede{font-size:18px;color:var(--muted);margin-bottom:24px}
+  a{color:var(--accent)}
+  code{font-family:var(--mono);font-size:.86em;background:var(--accent-soft);
+       padding:2px 6px;border-radius:5px;word-break:break-word}
+  pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+      overflow:auto;font-family:var(--mono);font-size:12.5px;line-height:1.65}
+  pre code{background:none;padding:0}
+  .note{border-inline-start:3px solid var(--accent);background:var(--accent-soft);
+        padding:14px 18px;border-radius:0 10px 10px 0;margin:20px 0}
+  .note p:last-child{margin:0}
+  .ok{color:var(--ok);font-weight:600}
+  .cta{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:28px 0}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:650;
+       padding:12px 22px;border-radius:10px;margin-top:12px}
+  @media (prefers-color-scheme:dark){.btn{color:#08101c}}
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px}
+  th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:13px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+  .tbl-wrap{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+  footer{margin:56px 0 40px;padding-top:22px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+  ol,ul{padding-inline-start:22px}li{margin-bottom:8px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">Surface Type Cover Fix</div>
+  <nav><a href="/">Full guide</a><a href="/fa/">فارسی</a>
+       <a href="https://github.com/soheil202420/surface-type-cover-fix">GitHub</a></nav>
+</div></header>
+
+<main class="wrap">
+
+<h1>Surface keyboard types only when you hold the keys down</h1>
+
+<p class="lede">If a letter appears only when you press and hold a key for about a second — and
+normal fast typing produces nothing — your keyboard is <strong>not broken</strong>. A Windows
+accessibility setting is delaying every keystroke.</p>
+
+<div class="note">
+  <p><strong>The test that settles it:</strong> hold <code>A</code> for two seconds. Letter appears?
+  It is FilterKeys SlowKeys. Nothing appears at all, in any app, even held? That is a different
+  fault — <a href="/">see the full guide</a>.</p>
+</div>
+
+<h2>What is actually happening</h2>
+
+<p>Windows ships an accessibility feature called <strong>FilterKeys</strong>. One of its
+sub-options, <strong>SlowKeys</strong>, makes the system ignore any key press shorter than a
+configured time. When it is set to roughly 1000&nbsp;ms, a normal touch-typist presses and releases
+a key in 60–120&nbsp;ms — well under the threshold — so every keystroke is discarded.</p>
+
+<p>The result looks exactly like dead hardware:</p>
+
+<ul>
+  <li>Typing does nothing, but <em>holding</em> a key produces a character.</li>
+  <li>The <strong>touchpad still works</strong>, because SlowKeys only filters keyboard input
+      collections; the touchpad reports as a pointing device.</li>
+  <li>Device Manager shows everything healthy — no yellow warning triangles.</li>
+  <li>Reinstalling the keyboard driver, running <code>sfc /scannow</code>, and even reinstalling
+      Windows do not help (and the setting can come back from synced settings).</li>
+</ul>
+
+<h2>Read the current setting</h2>
+
+<p>Paste this into PowerShell. It reads the <em>live</em> value, not just the registry:</p>
+
+<pre><code>Add-Type -TypeDefinition @"
+using System; using System.Runtime.InteropServices;
+public class FK {
+  [StructLayout(LayoutKind.Sequential)]
+  public struct F { public uint cbSize, flags, wait, delay, repeat, bounce; }
+  [DllImport("user32.dll")] public static extern bool SystemParametersInfo(uint a, uint p, ref F f, uint w);
+  public static string R() {
+    F f = new F(); f.cbSize = (uint)Marshal.SizeOf(typeof(F));
+    SystemParametersInfo(0x0032, f.cbSize, ref f, 0);
+    return "flags=" + f.flags + " slowkeys_delay=" + f.delay + "ms";
+  }
+}
+"@
+[FK]::R()</code></pre>
+
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>Output</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>flags=2 slowkeys_delay=0ms</code></td><td><span class="ok">Healthy.</span> FilterKeys is available but off. If typing still fails, look elsewhere.</td></tr>
+<tr><td><code>flags=127 slowkeys_delay=1000ms</code></td><td>This is the fault. SlowKeys is active with a one-second delay.</td></tr>
+<tr><td><code>flags=1</code> / any <code>delay</code> above 0</td><td>FilterKeys is on. Disable it.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Turn it off — three ways</h2>
+
+<h3>1. Settings</h3>
+<p>Settings → Accessibility → Keyboard → <strong>Filter keys</strong> → turn it <strong>Off</strong>.
+Also turn off “Ignore brief or repeated keystrokes”.</p>
+
+<h3>2. The keyboard shortcut that causes it by accident</h3>
+<p>Holding the right <strong>Shift</strong> key for eight seconds toggles FilterKeys. That is how
+most people enable it without noticing — often while holding Shift for a capital letter on a
+keyboard that had just been reattached. The shortcut can be disabled at the bottom of the same
+Settings page (“Keyboard shortcut for Filter keys”).</p>
+
+<h3>3. The repair tool (also fixes the registry so it stays off)</h3>
+<p>Changing the live setting alone is not enough — the value in
+<code>HKCU\Control Panel\Accessibility\Keyboard Response</code> brings it back at next sign-in. The
+free tool below sets both, and also repairs the other common fault (Surface Serial Hub Code 10).</p>
+
+<div class="cta">
+  <h2 style="margin:0 0 6px;font-size:19px">Free repair tool</h2>
+  <p style="margin:8px 0 0">No install, no Windows reinstall, no firmware change. Open source, MIT
+  licensed, with a read-only <code>-DryRun</code> mode.</p>
+  <a class="btn" href="https://github.com/soheil202420/surface-type-cover-fix/releases/latest">Download</a>
+</div>
+
+<h2>When it is not FilterKeys</h2>
+
+<p>If no character appears even when you hold a key for several seconds, the input path is broken
+instead — usually the Surface Serial Hub failing with Code 10. A quick tell: with that fault the
+touchpad and the battery tray icon disappear as well, because one device owns all of them.</p>
+
+<p>The full guide covers both faults, which symptom means which, and how to repair the driver
+chain if that is what you have: <a href="/">surface.soheil.best</a></p>
+
+<h2>Common questions</h2>
+
+<p><strong>Will this come back?</strong> If FilterKeys was triggered by the eight-second Shift
+shortcut, yes — disable the shortcut. If it was set by a keyboard that repeated a stuck Shift key,
+it may. The repair tool writes the registry so the setting stays off.</p>
+
+<p><strong>Is this a virus?</strong> No. It is a documented Windows accessibility feature. The tell
+is that it is consistent and affects every application equally.</p>
+
+<p><strong>Why did it start after a Windows update?</strong> Feature updates reset some accessibility
+settings and can also rebuild the driver stack incorrectly, so both faults can appear right after
+the same update. The timing makes people conclude the update broke the hardware.</p>
+
+<p><strong>Does it affect an external USB keyboard?</strong> Yes — SlowKeys applies to keyboard input
+system-wide, so a USB keyboard would behave the same way. That is a useful test: if a USB keyboard
+also needs held keys, the hardware is definitely fine.</p>
+
+</main>
+
+<footer class="wrap">
+  <p>Part of <a href="/">Surface Type Cover Fix</a> — free and open source, MIT licensed.
+  Source: <a href="https://github.com/soheil202420/surface-type-cover-fix">GitHub</a>.
+  Not affiliated with Microsoft.</p>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Surface keyboard types only when you hold the keys down",
+      "description": "Why a Surface Type Cover only registers keystrokes when keys are held, how to read the FilterKeys SlowKeys delay, and how to turn it off permanently.",
+      "inLanguage": "en",
+      "mainEntityOfPage": "https://surface.soheil.best/hold-keys/",
+      "author": {"@type": "Person", "name": "soheil202420", "url": "https://github.com/soheil202420"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question",
+         "name": "Why does my keyboard only work when I hold the keys down?",
+         "acceptedAnswer": {"@type": "Answer",
+           "text": "The Windows accessibility feature FilterKeys is enabled with its SlowKeys delay set to about 1000 ms. Windows ignores any key press shorter than that delay, so normal typing is discarded while a held key eventually registers. Turning FilterKeys off restores normal typing immediately."}},
+        {"@type": "Question",
+         "name": "What causes FilterKeys to turn on by accident?",
+         "acceptedAnswer": {"@type": "Answer",
+           "text": "Holding the right Shift key for eight seconds toggles FilterKeys. That shortcut can be disabled in Settings, Accessibility, Keyboard, under the Filter keys section."}},
+        {"@type": "Question",
+         "name": "Does FilterKeys affect an external USB keyboard too?",
+         "acceptedAnswer": {"@type": "Answer",
+           "text": "Yes. SlowKeys applies to keyboard input system-wide, so an external USB keyboard behaves the same way. If a USB keyboard also requires held keys, the Surface hardware is definitely not at fault."}}
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>

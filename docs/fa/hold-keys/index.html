@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>کیبورد سرفیس فقط با نگه داشتن کلید تایپ می‌کند — علت و راه‌حل</title>
+<meta name="description" content="اگر کیبورد سرفیس (Type Cover) فقط وقتی کلید را چند ثانیه نگه می‌دارید حرف می‌زند، کیبورد سالم است. علت، تأخیر SlowKeys در تنظیم FilterKeys ویندوز است. اینجا تنظیم دقیق، روش خواندنش و خاموش کردن دائمی آمده است.">
+<meta name="keywords" content="کیبورد سرفیس فقط با نگه داشتن کار می‌کند, کیبورد باید نگه دارم تا تایپ شود, تایپ کاور سرفیس کند, SlowKeys, FilterKeys, تنظیمات دسترس پذیری ویندوز کیبورد">
+<link rel="canonical" href="https://surface.soheil.best/fa/hold-keys/">
+<link rel="alternate" hreflang="fa" href="https://surface.soheil.best/fa/hold-keys/">
+<link rel="alternate" hreflang="x-default" href="https://surface.soheil.best/fa/hold-keys/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:title" content="کیبورد سرفیس فقط با نگه داشتن کلید تایپ می‌کند">
+<meta property="og:description" content="علت: تأخیر SlowKeys در FilterKeys ویندوز. نه سخت‌افزار.">
+<meta property="og:url" content="https://surface.soheil.best/fa/hold-keys/">
+<meta property="og:image" content="https://surface.soheil.best/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{--bg:#fbfbfd;--fg:#14161a;--muted:#5c6470;--line:#e3e6ec;--accent:#0b6bcb;
+        --accent-soft:#eaf2fd;--ok:#0f7a4a;--card:#fff;
+        --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  @media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e8ebf0;--muted:#98a2b3;
+    --line:#242a34;--accent:#6cb0ff;--accent-soft:#16243a;--ok:#4ad295;--card:#141920}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+       font:17px/1.95 -apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Vazirmatn,Arial,sans-serif}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  header{padding:18px 0;border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .brand{font-weight:700}
+  nav a{color:var(--accent);text-decoration:none;font-size:14px;margin-inline-start:16px}
+  h1{font-size:clamp(23px,4vw,32px);line-height:1.5;margin:34px 0 14px}
+  h2{font-size:clamp(19px,3vw,23px);margin:44px 0 12px;line-height:1.5}
+  h3{font-size:17px;margin:26px 0 8px}
+  p{margin:0 0 15px}
+  .lede{font-size:18px;color:var(--muted);margin-bottom:24px}
+  a{color:var(--accent)}
+  code{font-family:var(--mono);font-size:.85em;background:var(--accent-soft);padding:2px 6px;
+       border-radius:5px;direction:ltr;display:inline-block;unicode-bidi:embed}
+  pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+      overflow:auto;direction:ltr;text-align:left;font-family:var(--mono);
+      font-size:12.5px;line-height:1.7}
+  pre code{background:none;padding:0;display:block}
+  .note{border-inline-start:3px solid var(--accent);background:var(--accent-soft);
+        padding:14px 18px;border-radius:0 10px 10px 0;margin:20px 0}
+  .note p:last-child{margin:0}
+  .ok{color:var(--ok);font-weight:600}
+  .bad{color:#b4441c;font-weight:600}
+  .cta{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:28px 0}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;
+       padding:12px 24px;border-radius:10px;margin-top:12px}
+  @media (prefers-color-scheme:dark){.btn{color:#08101c}}
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px}
+  th,td{text-align:right;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:13px;color:var(--muted);font-weight:600}
+  .tbl-wrap{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+  footer{margin:56px 0 40px;padding-top:22px;border-top:1px solid var(--line);
+         font-size:13.5px;color:var(--muted)}
+  ol,ul{padding-inline-start:22px}li{margin-bottom:9px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">ترمیم کیبورد سرفیس</div>
+  <nav><a href="/fa/">راهنمای کامل</a><a href="/hold-keys/" hreflang="en">English</a>
+       <a href="https://github.com/soheil202420/surface-type-cover-fix">گیت‌هاب</a></nav>
+</div></header>
+
+<main class="wrap">
+
+<h1>کیبورد سرفیس فقط با نگه داشتن کلید تایپ می‌کند</h1>
+
+<p class="lede">اگر حرف فقط وقتی ظاهر می‌شود که کلید را حدود یک ثانیه نگه دارید — و تایپ سریع
+هیچ چیزی نمی‌نویسد — <strong>کیبورد شما خراب نیست</strong>. یک تنظیم دسترس‌پذیری ویندوز هر
+فشردن کلید را عقب می‌اندازد.</p>
+
+<div class="note">
+  <p><strong>آزمایشی که تکلیف را روشن می‌کند:</strong> کلید <span dir="ltr">A</span> را دو ثانیه
+  نگه دارید. حرف آمد؟ پس SlowKeys است. اگر هیچ چیزی نیامد، حتی با نگه داشتن در همهٔ برنامه‌ها،
+  این عیب دیگری است — <a href="/fa/">راهنمای کامل را ببینید</a>.</p>
+</div>
+
+<h2>واقعاً چه اتفاقی می‌افتد</h2>
+
+<p>ویندوز یک قابلیت دسترس‌پذیری دارد به نام <strong>FilterKeys</strong>. یکی از زیرگزینه‌هایش
+<strong>SlowKeys</strong> است که باعث می‌شود سیستم هر فشردن کوتاه‌تر از یک مدت مشخص را نادیده
+بگیرد. وقتی این مدت حدود ۱۰۰۰ میلی‌ثانیه تنظیم شده باشد، یک تایپیست معمولی کلید را در ۶۰ تا ۱۲۰
+میلی‌ثانیه فشار می‌دهد و رها می‌کند — خیلی کمتر از آستانه — پس هر فشردن دور ریخته می‌شود.</p>
+
+<p>نتیجه دقیقاً شبیه سخت‌افزار خراب است:</p>
+
+<ul>
+  <li>تایپ کردن هیچ کاری نمی‌کند، ولی <em>نگه داشتن</em> کلید حرف تولید می‌کند.</li>
+  <li><strong>تاچ‌پد همچنان کار می‌کند</strong>، چون SlowKeys فقط روی ورودی کیبورد اعمال می‌شود و
+      تاچ‌پد به‌عنوان دستگاه اشاره‌گر گزارش می‌شود.</li>
+  <li>در Device Manager همه‌چیز سالم است — هیچ مثلث زرد اخطاری نیست.</li>
+  <li>نصب مجدد درایور کیبورد، دستور <code>sfc /scannow</code> و حتی نصب مجدد ویندوز کمکی نمی‌کند
+      (و تنظیم می‌تواند از تنظیمات همگام‌شده برگردد).</li>
+</ul>
+
+<h2>تنظیم فعلی را بخوانید</h2>
+
+<p>این را در PowerShell بچسبانید. مقدار <em>زنده</em> را می‌خواند، نه فقط رجیستری را:</p>
+
+<pre><code>Add-Type -TypeDefinition @"
+using System; using System.Runtime.InteropServices;
+public class FK {
+  [StructLayout(LayoutKind.Sequential)]
+  public struct F { public uint cbSize, flags, wait, delay, repeat, bounce; }
+  [DllImport("user32.dll")] public static extern bool SystemParametersInfo(uint a, uint p, ref F f, uint w);
+  public static string R() {
+    F f = new F(); f.cbSize = (uint)Marshal.SizeOf(typeof(F));
+    SystemParametersInfo(0x0032, f.cbSize, ref f, 0);
+    return "flags=" + f.flags + " slowkeys_delay=" + f.delay + "ms";
+  }
+}
+"@
+[FK]::R()</code></pre>
+
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>خروجی</th><th>معنی</th></tr></thead>
+<tbody>
+<tr><td><code>flags=2 slowkeys_delay=0ms</code></td>
+    <td><span class="ok">سالم.</span> FilterKeys در دسترس ولی خاموش است. اگر تایپ هنوز کار نمی‌کند، جای دیگری را باید دید.</td></tr>
+<tr><td><code>flags=127 slowkeys_delay=1000ms</code></td>
+    <td class="bad">همین عیب است.</td></tr>
+<tr><td><code>flags=1</code> یا هر <code>delay</code> بالای صفر</td>
+    <td>FilterKeys روشن است. خاموشش کنید.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>خاموش کردن — سه راه</h2>
+
+<h3>۱. تنظیمات ویندوز</h3>
+<p>Settings ← Accessibility ← Keyboard ← <strong>Filter keys</strong> ← <strong>Off</strong>.
+گزینهٔ «Ignore brief or repeated keystrokes» را هم خاموش کنید.</p>
+
+<h3>۲. میان‌بری که تصادفی روشنش می‌کند</h3>
+<p>نگه داشتن کلید <strong>Shift راست</strong> به مدت هشت ثانیه FilterKeys را روشن و خاموش می‌کند.
+بیشتر مردم همین‌طوری بدون اینکه بفهمند روشنش می‌کنند — معمولاً وقتی برای یک حرف بزرگ Shift را
+نگه می‌دارند، مخصوصاً کیبوردی که تازه وصل شده. میان‌بر را می‌توانید در پایین همان صفحهٔ تنظیمات
+غیرفعال کنید.</p>
+
+<h3>۳. ابزار ترمیم (رجیستری را هم درست می‌کند تا خاموش بماند)</h3>
+<p>تغییر دادن تنظیم زنده کافی نیست — مقدار موجود در
+<code>HKCU\Control Panel\Accessibility\Keyboard Response</code> آن را در ورود بعدی برمی‌گرداند.
+ابزار رایگان زیر هر دو را انجام می‌دهد و عیب شایع دیگر (خطای Code 10 هاب سریال سرفیس) را هم
+ترمیم می‌کند.</p>
+
+<div class="cta">
+  <h2 style="margin:0 0 6px;font-size:19px">ابزار ترمیم رایگان</h2>
+  <p style="margin:8px 0 0">بدون نصب، بدون نصب مجدد ویندوز، بدون تغییر فریمور. متن‌باز با مجوز
+  MIT و دارای حالت فقط‌خواندنی <code>-DryRun</code>.</p>
+  <a class="btn" href="https://github.com/soheil202420/surface-type-cover-fix/releases/latest">دانلود</a>
+</div>
+
+<h2>وقتی SlowKeys نیست</h2>
+
+<p>اگر حتی با نگه داشتن چند ثانیه‌ای هیچ حرفی نمی‌آید، مسیر ورودی خراب است — معمولاً هاب سریال
+سرفیس با خطای Code 10. یک نشانهٔ سریع: با این عیب، تاچ‌پد و آیکون باتری هم غیب می‌شوند، چون یک
+دستگاه مالک همهٔ آن‌ها است.</p>
+
+<p>راهنمای کامل هر دو عیب، اینکه کدام نشانه یعنی کدام، و روش ترمیم زنجیرهٔ درایور در
+<a href="/fa/">surface.soheil.best/fa</a> آمده است.</p>
+
+<h2>پرسش‌های رایج</h2>
+
+<p><strong>دوباره برمی‌گردد؟</strong> اگر با میان‌بر هشت‌ثانیه‌ای Shift روشن شده باشد، بله — میان‌بر
+را غیرفعال کنید. اگر کلید Shift گیرکرده روشنش کرده باشد، ممکن است. ابزار ترمیم رجیستری را
+می‌نویسد تا خاموش بماند.</p>
+
+<p><strong>ویروس است؟</strong> نه. یک قابلیت مستند ویندوز است. نشانه‌اش این است که یکنواخت است و
+همهٔ برنامه‌ها را به یک شکل تحت تأثیر می‌گذارد.</p>
+
+<p><strong>چرا بعد از آپدیت ویندوز شروع شد؟</strong> آپدیت‌های بزرگ بعضی تنظیمات دسترس‌پذیری را
+ریست می‌کنند و می‌توانند زنجیرهٔ درایور را هم اشتباه بازسازی کنند، پس هر دو عیب می‌توانند درست
+بعد از یک آپدیت ظاهر شوند. همین هم‌زمانی باعث می‌شود مردم فکر کنند آپدیت سخت‌افزار را خراب
+کرده.</p>
+
+<p><strong>کیبورد USB بیرونی هم همین‌طور است؟</strong> بله — SlowKeys روی کل ورودی کیبورد سیستم
+اعمال می‌شود. این یک آزمایش خوب است: اگر کیبورد USB هم نیاز به نگه داشتن داشته باشد، سخت‌افزار
+قطعاً سالم است.</p>
+
+</main>
+
+<footer class="wrap">
+  <p>بخشی از <a href="/fa/">ترمیم کیبورد سرفیس</a> — رایگان و متن‌باز با مجوز MIT.
+  کد: <a href="https://github.com/soheil202420/surface-type-cover-fix">گیت‌هاب</a>.
+  وابسته به مایکروسافت نیست.</p>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "کیبورد سرفیس فقط با نگه داشتن کلید تایپ می‌کند",
+      "description": "چرا کیبورد تایپ کاور سرفیس فقط با نگه داشتن کلیدها کار می‌کند، چطور تأخیر SlowKeys را بخوانیم و برای همیشه خاموشش کنیم.",
+      "inLanguage": "fa-IR",
+      "mainEntityOfPage": "https://surface.soheil.best/fa/hold-keys/"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "fa-IR",
+      "mainEntity": [
+        {"@type": "Question",
+         "name": "چرا کیبورد من فقط با نگه داشتن کلیدها کار می‌کند؟",
+         "acceptedAnswer": {"@type": "Answer",
+           "text": "قابلیت دسترس‌پذیری FilterKeys ویندوز با تأخیر SlowKeys حدود ۱۰۰۰ میلی‌ثانیه روشن است. ویندوز هر فشردن کوتاه‌تر از این مدت را نادیده می‌گیرد، پس تایپ معمولی دور ریخته می‌شود و فقط کلید نگه‌داشته‌شده ثبت می‌شود. خاموش کردن FilterKeys فوراً تایپ را برمی‌گرداند."}},
+        {"@type": "Question",
+         "name": "چه چیزی FilterKeys را تصادفی روشن می‌کند؟",
+         "acceptedAnswer": {"@type": "Answer",
+           "text": "نگه داشتن کلید Shift راست به مدت هشت ثانیه FilterKeys را روشن و خاموش می‌کند. این میان‌بر را می‌توان در Settings، Accessibility، Keyboard، بخش Filter keys غیرفعال کرد."}}
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
