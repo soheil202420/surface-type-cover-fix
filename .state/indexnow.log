@@ -1,0 +1,21 @@
+2026-12-24T20:30:23Z  run start
+2026-12-24T20:30:23Z    ok   200 https://surface.soheil.best/ (20741b)
+2026-12-24T20:30:23Z    ok   200 https://surface.soheil.best/fa/ (25254b)
+2026-12-24T20:30:23Z    ok   200 https://surface.soheil.best/sitemap.xml (1008b)
+2026-12-24T20:30:24Z    ok   key file
+2026-12-24T20:30:25Z    indexnow: 200 api.indexnow.org, 200 www.bing.com, 200 yandex.com
+2026-12-24T20:30:25Z  run done healthy=True submits=1
+2026-12-24T20:30:33Z  run start
+2026-12-24T20:30:33Z    ok   200 https://surface.soheil.best/ (20741b)
+2026-12-24T20:30:33Z    ok   200 https://surface.soheil.best/fa/ (25254b)
+2026-12-24T20:30:33Z    ok   200 https://surface.soheil.best/sitemap.xml (1008b)
+2026-12-24T20:30:33Z    ok   key file
+2026-12-24T20:30:34Z    indexnow: 200 api.indexnow.org, 200 www.bing.com, 200 yandex.com
+2026-12-24T20:30:34Z  run done healthy=True submits=2
+2026-12-24T20:30:38Z  run start
+2026-12-24T20:30:38Z    ok   200 https://surface.soheil.best/ (20741b)
+2026-12-24T20:30:39Z    ok   200 https://surface.soheil.best/fa/ (25254b)
+2026-12-24T20:30:39Z    ok   200 https://surface.soheil.best/sitemap.xml (1008b)
+2026-12-24T20:30:39Z    ok   key file
+2026-12-24T20:30:40Z    indexnow: 200 api.indexnow.org, 200 www.bing.com, 200 yandex.com
+2026-12-24T20:30:40Z  run done healthy=True submits=3
