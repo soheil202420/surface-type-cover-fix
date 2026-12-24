@@ -1,5 +1,8 @@
 # Surface Type Cover Fix — keyboard not detected / only types when held down
 
+> **Read this as a web page:** **[surface.soheil.best](https://surface.soheil.best/)** ·
+> **[راهنمای فارسی](https://surface.soheil.best/fa/)** — same content, no GitHub account needed.
+
 A small PowerShell script that repairs a **Surface Type Cover** (or Surface Pro Keyboard)
 that stopped working after a Windows 11 update. It fixes the two faults that actually cause
 this, in the order worth trying.
