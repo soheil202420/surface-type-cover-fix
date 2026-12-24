@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surface Type Cover Not Working? Keyboard Only Types When Held — Free Fix Tool</title>
+<meta name="description" content="Surface keyboard not detected, or types only when you hold each key? Free PowerShell repair tool for Surface Type Cover: fixes FilterKeys SlowKeys and the Surface Serial Hub Code 10 (ACPI\MSHW0084) fault. No reinstall, no BitLocker risk.">
+<meta name="keywords" content="surface type cover not working, surface keyboard not detected, surface keyboard types only when holding keys, surface serial hub code 10, MSHW0084, filterkeys slowkeys, surface pro 8 keyboard not working, touchpad works keyboard not, CM_PROB_FAILED_START">
+<link rel="canonical" href="https://surface.soheil.best/">
+<link rel="alternate" hreflang="fa" href="https://surface.soheil.best/fa/">
+<link rel="alternate" hreflang="en" href="https://surface.soheil.best/">
+<link rel="alternate" hreflang="x-default" href="https://surface.soheil.best/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Surface Type Cover Not Working? Free Fix Tool">
+<meta property="og:description" content="Fixes the two real causes: FilterKeys SlowKeys and the Surface Serial Hub Code 10 driver stack. Download and double-click.">
+<meta property="og:url" content="https://surface.soheil.best/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{
+    --bg:#fbfbfd; --fg:#14161a; --muted:#5c6470; --line:#e3e6ec;
+    --accent:#0b6bcb; --accent-soft:#eaf2fd; --ok:#0f7a4a; --warn:#b4441c;
+    --card:#ffffff; --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#0e1116;--fg:#e8ebf0;--muted:#98a2b3;--line:#242a34;
+          --accent:#6cb0ff;--accent-soft:#16243a;--ok:#4ad295;--warn:#ff9b73;--card:#141920}
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--fg);
+    font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  header{padding:18px 0;border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brand{font-weight:700;letter-spacing:-.01em}
+  .brand span{color:var(--muted);font-weight:500}
+  nav a{color:var(--accent);text-decoration:none;font-size:14px;margin-inline-start:16px}
+  nav a:hover{text-decoration:underline}
+
+  h1{font-size:clamp(26px,4.4vw,38px);line-height:1.25;letter-spacing:-.02em;margin:34px 0 14px}
+  h2{font-size:clamp(20px,3vw,25px);line-height:1.3;letter-spacing:-.01em;margin:44px 0 12px;padding-top:8px}
+  h3{font-size:17px;margin:26px 0 8px}
+  p{margin:0 0 15px}
+  .lede{font-size:clamp(17px,2.4vw,19px);color:var(--muted);margin-bottom:26px}
+  a{color:var(--accent)}
+  code{font-family:var(--mono);font-size:.87em;background:var(--accent-soft);
+       padding:2px 6px;border-radius:5px;word-break:break-word}
+  pre{background:var(--card);border:1px solid var(--line);border-radius:10px;
+      padding:14px 16px;overflow:auto;font-family:var(--mono);font-size:13px;line-height:1.6}
+  pre code{background:none;padding:0}
+
+  .cta{background:var(--card);border:1px solid var(--line);border-radius:14px;
+       padding:22px;margin:26px 0}
+  .cta h2{margin:0 0 6px;font-size:19px;padding:0}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;
+       font-weight:650;padding:13px 22px;border-radius:10px;margin-top:14px;font-size:15px}
+  .btn:hover{filter:brightness(1.08)}
+  @media (prefers-color-scheme:dark){.btn{color:#08101c}}
+  .sub{font-size:13px;color:var(--muted);margin-top:10px}
+
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px}
+  th,td{text-align:start;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
+  tbody tr:last-child td{border-bottom:none}
+  .tbl-wrap{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+
+  .note{border-inline-start:3px solid var(--accent);background:var(--accent-soft);
+        padding:14px 18px;border-radius:0 10px 10px 0;margin:20px 0}
+  .note p:last-child{margin:0}
+  .ok{color:var(--ok);font-weight:600}
+  .bad{color:var(--warn);font-weight:600}
+
+  details{border-bottom:1px solid var(--line);padding:14px 0}
+  details summary{cursor:pointer;font-weight:640;font-size:16.5px;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::before{content:"+";color:var(--accent);font-weight:700;margin-inline-end:10px;display:inline-block}
+  details[open] summary::before{content:"\2212"}
+  details p{margin:12px 0 4px;color:var(--muted)}
+
+  footer{margin:60px 0 40px;padding-top:22px;border-top:1px solid var(--line);
+         font-size:13.5px;color:var(--muted)}
+  .rtl{direction:rtl;text-align:right}
+  .rtl ul{padding-inline-start:20px}
+  ol{padding-inline-start:22px}
+  li{margin-bottom:8px}
+  .kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:2px;
+       border-radius:6px;padding:1px 7px;font-size:13px;font-family:var(--mono);background:var(--card)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">Surface Type Cover Fix</div>
+    <nav>
+      <a href="/fa/" hreflang="fa" lang="fa">فارسی</a>
+      <a href="https://github.com/soheil202420/surface-type-cover-fix">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<h1>Surface Type Cover not working? It is probably not broken.</h1>
+
+<p class="lede">Two faults cause almost every "my Surface keyboard stopped working" case after a
+Windows update. Both are fixable in about a minute, and neither is the hardware.
+This page explains which one you have and gives you a free tool that repairs it.</p>
+
+<div class="cta">
+  <h2>Free repair tool — no install, no reinstall of Windows</h2>
+  <p style="margin:8px 0 0">Download the ZIP, extract it, double-click <code>Run-Repair.bat</code>,
+  choose <strong>Yes</strong> on the permission prompt.</p>
+  <a class="btn" href="https://github.com/soheil202420/surface-type-cover-fix/releases/latest">Download the fix</a>
+  <div class="sub">MIT licensed · open source · a log is written next to your user folder ·
+  the script can be read before you run it</div>
+</div>
+
+<h2>The question that saves an hour</h2>
+
+<div class="note">
+  <p><strong>Try this first.</strong> Press and hold <span class="kbd">A</span> for about two seconds.
+  Did a letter appear?</p>
+</div>
+
+<p>If yes — and typing normally does nothing — then your keyboard hardware is perfectly fine and
+<strong>no driver, firmware or Windows reinstall will ever help</strong>. What is happening is that
+Windows has an accessibility feature switched on that requires every key to be held for a set time
+before the keystroke is accepted. It is called <strong>FilterKeys</strong>, with the sub-feature
+<strong>SlowKeys</strong>.</p>
+
+<p>It is the single most common cause, it survives driver reinstalls, and it is invisible unless you
+know to look for it. It also explains a very specific pattern:</p>
+
+<ul>
+  <li>The <strong>touchpad works</strong> but the keyboard does not.</li>
+  <li>Some keys seem to work if you press them slowly or harder.</li>
+  <li>Everything looks <span class="ok">healthy</span> in Device Manager, with no yellow warnings.</li>
+</ul>
+
+<p>The reason the touchpad is unaffected is that SlowKeys is applied to keyboard input only — the
+touchpad reports as a pointing device and bypasses it entirely.</p>
+
+<h2>Which fault do you have?</h2>
+
+<p>Open Device Manager (<span class="kbd">Win</span>+<span class="kbd">X</span> → Device Manager) and
+expand <strong>System devices</strong>:</p>
+
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>What you see</th><th>Fault</th><th>Fix</th></tr></thead>
+<tbody>
+<tr>
+  <td>Nothing wrong. No yellow marks anywhere. But typing does nothing, while holding a key works.</td>
+  <td><strong>FilterKeys / SlowKeys</strong></td>
+  <td>Default run of the tool</td>
+</tr>
+<tr>
+  <td><strong>Surface Serial Hub Driver</strong> shows a yellow <strong>!</strong> and says
+      “This device cannot start. (Code 10)”.</td>
+  <td><strong>Serial Hub stack</strong></td>
+  <td><code>-RebuildDriverStack</code></td>
+</tr>
+<tr>
+  <td>No keyboard, no touchpad, <em>and</em> the battery icon is gone from the tray.</td>
+  <td><strong>Serial Hub stack</strong></td>
+  <td><code>-RebuildDriverStack</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>Both can happen at once — which is why the tool checks the accessibility setting first and rebuilds
+the driver stack only behind an explicit flag.</p>
+
+<h2>Fault 2: the Surface Serial Hub</h2>
+
+<p>A Type Cover is <em>not</em> a USB keyboard. It hangs off a chain of devices, and one device at the
+top of that chain owns the whole cover:</p>
+
+<pre><code>Intel Serial IO GPIO            ACPI\INT34C5
+  └─ Intel Power Engine Plugin  ACPI\INT33A1
+       └─ Intel Serial IO UART  PCI\VEN_8086&amp;DEV_A0A8
+            └─ Surface ACPI Platform Extension   ACPI\MSHW0299
+                 └─ Surface Serial Hub           ACPI\MSHW0084
+                      └─ keyboard · touchpad · pen · fingerprint · battery</code></pre>
+
+<p>When <code>ACPI\MSHW0084</code> fails to start with <strong>Code 10</strong>
+(<code>CM_PROB_FAILED_START</code>), every child under it disappears. That is why the keyboard, the
+touchpad and the battery indicator all vanish <em>together</em> — a symptom that confuses a lot of
+people into thinking several things broke at once.</p>
+
+<p>What does <strong>not</strong> fix it: restarting the device, disabling and re-enabling it,
+“Update driver”, uninstalling the device from Device Manager, <code>sfc /scannow</code>,
+<code>DISM /RestoreHealth</code>, or reinstalling the Surface firmware package. All of these keep the
+corrupt stack in place.</p>
+
+<p>What <strong>does</strong> fix it is removing the whole chain — all five devices together with their
+vendor driver packages — and letting Windows rebuild it from scratch. The tool does exactly that,
+with a registry backup first.</p>
+
+<pre><code>BEFORE   hub  Error / CM_PROB_FAILED_START    cover nodes 0/25    keyboards 2   touchpads 0
+AFTER    hub  OK    / CM_PROB_NONE            cover nodes 25/25   keyboards 4   touchpads 1</code></pre>
+
+<p class="sub">Measured on a Surface Pro 8 running Windows 11 24H2 upgraded to 25H2 (build 26200).</p>
+
+<h2>How to run it</h2>
+
+<ol>
+  <li>Download the ZIP from the <a href="https://github.com/soheil202420/surface-type-cover-fix/releases/latest">releases page</a>
+      and extract it. Do not run it from inside the ZIP.</li>
+  <li>Double-click <code>Run-Repair.bat</code>.</li>
+  <li>Choose <strong>Yes</strong> on the User Account Control prompt.</li>
+  <li>Wait about a minute. The keyboard and touchpad go quiet while the stack is rebuilt — this is expected.</li>
+  <li>Type a few words quickly to confirm. Keys should register on a normal press.</li>
+</ol>
+
+<p>Prefer the command line? Each step is available separately:</p>
+
+<pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File .\Fix-SurfaceTypeCover.ps1 -DryRun
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Fix-SurfaceTypeCover.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Fix-SurfaceTypeCover.ps1 -RebuildDriverStack</code></pre>
+
+<p><code>-DryRun</code> prints every planned action and changes nothing — worth doing once so you can
+see what the tool will touch on your machine.</p>
+
+<h2>Is it safe?</h2>
+
+<ul>
+  <li>No firmware, UEFI or Secure Boot change — nothing that can put BitLocker into recovery.</li>
+  <li>Registry keys are exported to <code>%USERPROFILE%\SurfaceTypeCoverFix\backup-&lt;timestamp&gt;\</code> before anything is removed.</li>
+  <li>Only devices in the cover chain are touched. Built-in Windows drivers such as
+      <code>intelpep.inf</code> are deliberately left in place.</li>
+  <li>Every action is logged to <code>%USERPROFILE%\SurfaceTypeCoverFix.log</code>.</li>
+  <li>MIT licensed and readable on <a href="https://github.com/soheil202420/surface-type-cover-fix">GitHub</a>
+      — check it yourself before running it.</li>
+</ul>
+
+<h2>If it still does not work</h2>
+
+<ol>
+  <li>Run the tool with <code>-RebuildDriverStack</code> once more, then restart Windows <em>with the cover detached</em>
+      and reattach it only after Windows has fully started.</li>
+  <li>Install the official Surface driver and firmware package for your exact model, restart, run the tool again.</li>
+  <li><strong>Test the cover outside Windows.</strong> Shut down fully, hold <span class="kbd">Volume&nbsp;Up</span>,
+      tap <span class="kbd">Power</span>, keep holding Volume Up until the UEFI screen appears, then try the cover’s
+      arrow keys there. If the cover does not respond in UEFI either, it is a hardware fault — contact Surface
+      support. No software can fix that, and no tool can detect it for you.</li>
+</ol>
+
+<h2>Questions</h2>
+
+<details>
+  <summary>Does this work on my Surface model?</summary>
+  <p>It works on any Surface whose detachable keyboard connects through the Surface Serial Hub — Surface Pro 7+,
+  Pro 8, Pro 9, Laptop Studio, Laptop 4 and 5, and Go 3 and 4. Those models expose the same devices under the same
+  ACPI identifiers, so the repair is model-independent. If your model is not listed, run <code>-DryRun</code> first
+  and check that it finds <code>ACPI\MSHW0084</code>.</p>
+</details>
+
+<details>
+  <summary>Why does my keyboard work only if I hold the keys down?</summary>
+  <p>Because FilterKeys SlowKeys is enabled, usually with a delay of about 1000&nbsp;ms. Windows waits that long
+  before accepting a keystroke, so anything typed at normal speed is discarded. It is an accessibility setting,
+  not a driver problem — which is why reinstalling drivers never helped.</p>
+</details>
+
+<details>
+  <summary>Why does the touchpad keep working when the keyboard does not?</summary>
+  <p>Two different reasons depending on the fault. If it is SlowKeys, the filter only applies to keyboard
+  collections, and the touchpad reports as a pointing device. If it is the Serial Hub at fault, the touchpad
+  is usually gone too — plus the battery icon. Which of the two patterns you see tells you which fault you have.</p>
+</details>
+
+<details>
+  <summary>Will this break BitLocker or trigger a recovery prompt?</summary>
+  <p>No. The tool makes no firmware, UEFI, Secure Boot or TPM change. It removes and reinstalls device nodes and
+  their driver packages, which does not alter boot measurements. That said, note your recovery key before any
+  driver work: <code>manage-bde -protectors -get C:</code></p>
+</details>
+
+<details>
+  <summary>Do I need to reinstall Windows?</summary>
+  <p>No. A full reinstall is the most common thing people try, and it is unnecessary — and it does not even fix
+  Fault 1, because the accessibility setting is per user profile and can be restored from your synced settings.
+  That is why "I reinstalled Windows and it came back" is a common report.</p>
+</details>
+
+<details>
+  <summary>It worked, then stopped again after the next Windows update.</summary>
+  <p>Run the tool again — it is not one-shot. The driver stack can be rebuilt incorrectly by a feature update.
+  If it keeps recurring, install the Surface driver and firmware package for your model and pin it before the
+  next major update.</p>
+</details>
+
+<details>
+  <summary>Is there a Persian version?</summary>
+  <p>Yes — <a href="/fa/" hreflang="fa" lang="fa">راهنمای فارسی همین ابزار</a>. The tool itself is
+  language-neutral; it prints English messages only.</p>
+</details>
+
+</main>
+
+<footer class="wrap">
+  <p><strong>Surface Type Cover Fix</strong> — open source, MIT licensed.
+  Source and issue tracker: <a href="https://github.com/soheil202420/surface-type-cover-fix">github.com/soheil202420/surface-type-cover-fix</a></p>
+  <p>Not affiliated with Microsoft. Surface is a trademark of Microsoft Corporation.
+  Use at your own risk; read the script before running it.</p>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Surface Type Cover Fix",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "url": "https://surface.soheil.best/",
+      "downloadUrl": "https://github.com/soheil202420/surface-type-cover-fix/releases/latest",
+      "softwareVersion": "1.0.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "description": "Repairs a Surface Type Cover that is not detected, or that only types when keys are held down. Fixes FilterKeys SlowKeys and the Surface Serial Hub Code 10 driver stack.",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+      "author": {"@type": "Person", "name": "soheil202420", "url": "https://github.com/soheil202420"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does my Surface keyboard work only if I hold the keys down?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because the Windows accessibility feature FilterKeys (SlowKeys) is enabled, usually with a delay of about 1000 ms. Windows waits that long before accepting a keystroke, so anything typed at normal speed is discarded. It is not a driver problem, which is why reinstalling drivers does not help. Turning FilterKeys off restores normal typing immediately."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the touchpad work but the keyboard does not on a Surface?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If SlowKeys is on, the filter applies only to keyboard input collections; the touchpad is a pointing device and bypasses it. If instead the Surface Serial Hub (ACPI\\MSHW0084) has failed with Code 10, the touchpad disappears too along with the battery icon. Which pattern you see identifies the fault."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix a Surface Serial Hub Driver Code 10 error?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Remove the whole device chain together: Surface Serial Hub ACPI\\MSHW0084, Surface ACPI Platform Extension ACPI\\MSHW0299, the Intel Serial IO UART, the Intel Power Engine Plugin ACPI\\INT33A1 and the Intel Serial IO GPIO ACPI\\INT34C5, together with their oemNN.inf driver packages, then rescan and reinstall the Surface platform extension and hub drivers. Restarting the device, updating the driver, sfc /scannow and DISM do not fix it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this tool work on Surface Pro 8, Pro 9, or Surface Go?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Any Surface whose detachable keyboard connects through the Surface Serial Hub uses the same device identifiers, including Surface Pro 7+, Pro 8, Pro 9, Laptop Studio, Laptop 4 and 5, and Go 3 and 4. The repair is model-independent."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to reinstall Windows to fix my Surface keyboard?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A reinstall is unnecessary and does not even fix the most common cause, because FilterKeys is a per-user accessibility setting that can be restored from synced settings after a fresh install."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Repair a Surface Type Cover that stopped working",
+      "totalTime": "PT3M",
+      "tool": [{"@type": "HowToTool", "name": "Fix-SurfaceTypeCover.ps1"}],
+      "step": [
+        {"@type": "HowToStep", "name": "Download", "text": "Download the release ZIP and extract it."},
+        {"@type": "HowToStep", "name": "Run", "text": "Double-click Run-Repair.bat and choose Yes on the User Account Control prompt."},
+        {"@type": "HowToStep", "name": "Wait", "text": "Wait about a minute while the driver stack is rebuilt."},
+        {"@type": "HowToStep", "name": "Verify", "text": "Type a few words quickly on the cover; keys should register on a normal press."}
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>

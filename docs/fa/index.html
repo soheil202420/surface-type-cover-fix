@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>کیبورد سرفیس کار نمی‌کند؟ تایپ کاور سرفیس — ابزار ترمیم رایگان</title>
+<meta name="description" content="کیبورد سرفیس (Type Cover) بعد از آپدیت ویندوز کار نمی‌کند؟ تاچ‌پد سالم است ولی تایپ نمی‌کند؟ هر کلید را باید نگه دارید تا بنویسد؟ ابزار رایگان ترمیم: خطای Code 10 درایور Surface Serial Hub و تنظیم FilterKeys. بدون نصب مجدد ویندوز.">
+<meta name="keywords" content="کیبورد سرفیس کار نمی‌کند, تایپ کاور سرفیس, کیبورد سرفیس پرو, تاچ پد کار می‌کند تایپ نمی‌کند, Surface Serial Hub خطای 10, بعد از آپدیت ویندوز کیبورد سرفیس, کیبورد سرفیس باید نگه دارم, ترمیم کیبورد سرفیس">
+<link rel="canonical" href="https://surface.soheil.best/fa/">
+<link rel="alternate" hreflang="fa" href="https://surface.soheil.best/fa/">
+<link rel="alternate" hreflang="en" href="https://surface.soheil.best/">
+<link rel="alternate" hreflang="x-default" href="https://surface.soheil.best/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="کیبورد سرفیس کار نمی‌کند؟ ابزار ترمیم رایگان">
+<meta property="og:description" content="دو علت واقعی را برطرف می‌کند: تنظیم FilterKeys و خطای Code 10 درایور Surface Serial Hub.">
+<meta property="og:url" content="https://surface.soheil.best/fa/">
+<meta property="og:locale" content="fa_IR">
+<style>
+  :root{
+    --bg:#fbfbfd; --fg:#14161a; --muted:#5c6470; --line:#e3e6ec;
+    --accent:#0b6bcb; --accent-soft:#eaf2fd; --ok:#0f7a4a; --warn:#b4441c;
+    --card:#ffffff; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#0e1116;--fg:#e8ebf0;--muted:#98a2b3;--line:#242a34;
+          --accent:#6cb0ff;--accent-soft:#16243a;--ok:#4ad295;--warn:#ff9b73;--card:#141920}
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--fg);
+    font:17px/1.95 -apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Vazirmatn,Roboto,Arial,sans-serif;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  header{padding:18px 0;border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brand{font-weight:700}
+  nav a{color:var(--accent);text-decoration:none;font-size:14px;margin-inline-start:16px}
+  nav a:hover{text-decoration:underline}
+
+  h1{font-size:clamp(25px,4.2vw,35px);line-height:1.45;letter-spacing:-.01em;margin:34px 0 14px}
+  h2{font-size:clamp(19px,3vw,24px);line-height:1.5;margin:46px 0 12px}
+  h3{font-size:17px;margin:26px 0 8px}
+  p{margin:0 0 15px}
+  .lede{font-size:clamp(17px,2.4vw,19px);color:var(--muted);margin-bottom:26px}
+  a{color:var(--accent)}
+  code{font-family:var(--mono);font-size:.85em;background:var(--accent-soft);
+       padding:2px 6px;border-radius:5px;direction:ltr;display:inline-block;unicode-bidi:embed}
+  pre{background:var(--card);border:1px solid var(--line);border-radius:10px;
+      padding:14px 16px;overflow:auto;direction:ltr;text-align:left;
+      font-family:var(--mono);font-size:12.5px;line-height:1.7}
+  pre code{background:none;padding:0;display:block}
+
+  .cta{background:var(--card);border:1px solid var(--line);border-radius:14px;
+       padding:22px;margin:26px 0}
+  .cta h2{margin:0 0 6px;font-size:19px}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;
+       font-weight:700;padding:13px 24px;border-radius:10px;margin-top:14px;font-size:15.5px}
+  .btn:hover{filter:brightness(1.08)}
+  @media (prefers-color-scheme:dark){.btn{color:#08101c}}
+  .sub{font-size:13.5px;color:var(--muted);margin-top:10px}
+
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px}
+  th,td{text-align:right;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:13px;color:var(--muted);font-weight:600}
+  tbody tr:last-child td{border-bottom:none}
+  .tbl-wrap{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+
+  .note{border-inline-start:3px solid var(--accent);background:var(--accent-soft);
+        padding:14px 18px;border-radius:0 10px 10px 0;margin:20px 0}
+  .note p:last-child{margin:0}
+  .ok{color:var(--ok);font-weight:600}
+  .bad{color:var(--warn);font-weight:600}
+
+  details{border-bottom:1px solid var(--line);padding:14px 0}
+  details summary{cursor:pointer;font-weight:700;font-size:16.5px;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::before{content:"+";color:var(--accent);font-weight:700;margin-inline-end:10px;display:inline-block}
+  details[open] summary::before{content:"\2212"}
+  details p{margin:12px 0 4px;color:var(--muted)}
+
+  footer{margin:60px 0 40px;padding-top:22px;border-top:1px solid var(--line);
+         font-size:13.5px;color:var(--muted)}
+  ol,ul{padding-inline-start:22px}
+  li{margin-bottom:9px}
+  .kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:2px;
+       border-radius:6px;padding:1px 8px;font-size:13px;font-family:var(--mono);
+       background:var(--card);direction:ltr}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">ترمیم کیبورد سرفیس</div>
+    <nav>
+      <a href="/" hreflang="en">English</a>
+      <a href="https://github.com/soheil202420/surface-type-cover-fix">گیت‌هاب</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<h1>کیبورد سرفیس (Type Cover) کار نمی‌کند؟ احتمالاً خراب نشده است.</h1>
+
+<p class="lede">تقریباً همهٔ موارد «کیبورد سرفیس من بعد از آپدیت ویندوز کار نمی‌کند» دو علت دارند.
+هیچ‌کدام سخت‌افزاری نیست و هر دو در حدود یک دقیقه حل می‌شوند. این صفحه می‌گوید کدام‌یک را
+دارید و ابزار رایگان ترمیم را به شما می‌دهد.</p>
+
+<div class="cta">
+  <h2>ابزار ترمیم رایگان — بدون نصب مجدد ویندوز</h2>
+  <p style="margin:8px 0 0">فایل ZIP را دانلود کنید، از حالت فشرده خارج کنید، روی
+  <code>Run-Repair.bat</code> دوبار کلیک کنید و در پنجرهٔ اجازه دسترسی <strong>Yes</strong> را بزنید.</p>
+  <a class="btn" href="https://github.com/soheil202420/surface-type-cover-fix/releases/latest">دانلود ابزار ترمیم</a>
+  <div class="sub">متن‌باز با مجوز MIT · گزارش کار در پوشهٔ کاربر شما ذخیره می‌شود ·
+  می‌توانید قبل از اجرا خودِ اسکریپت را بخوانید</div>
+</div>
+
+<h2>یک آزمایش که یک ساعت وقت شما را نجات می‌دهد</h2>
+
+<div class="note">
+  <p><strong>اول این را امتحان کنید.</strong> کلید <span class="kbd">A</span> را حدود دو ثانیه
+  نگه دارید. آیا حرفی روی صفحه آمد؟</p>
+</div>
+
+<p>اگر بله — ولی در حالت عادی و سریع تایپ نمی‌شود — یعنی <strong>کیبورد شما سالم است</strong> و
+هیچ درایور، فریمور یا نصب مجدد ویندوزی این مشکل را حل نمی‌کند. علت این است که ویندوز یک قابلیت
+دسترس‌پذیری را روشن کرده که طبق آن هر کلید باید مدت مشخصی نگه داشته شود تا فشرده شدنش پذیرفته شود.
+اسم این قابلیت <strong>FilterKeys</strong> است و زیرمجموعه‌اش <strong>SlowKeys</strong>.</p>
+
+<p>این شایع‌ترین علت است، با نصب مجدد درایور از بین نمی‌رود، و تا وقتی ندانید دنبال چه بگردید
+دیده نمی‌شود. یک الگوی خیلی مشخص هم می‌سازد:</p>
+
+<ul>
+  <li><strong>تاچ‌پد کار می‌کند</strong> ولی کیبورد تایپ نمی‌کند.</li>
+  <li>بعضی کلیدها اگر آرام‌تر یا محکم‌تر بزنید کار می‌کنند.</li>
+  <li>در Device Manager همه‌چیز <span class="ok">سالم</span> است و هیچ علامت زردی نیست.</li>
+</ul>
+
+<p>دلیل سالم ماندن تاچ‌پد این است که SlowKeys فقط روی ورودی کیبورد اعمال می‌شود؛ تاچ‌پد به‌عنوان
+دستگاه اشاره‌گر گزارش می‌شود و کاملاً از این فیلتر عبور می‌کند.</p>
+
+<h2>کدام علت را دارید؟</h2>
+
+<p>Device Manager را باز کنید (<span class="kbd">Win</span>+<span class="kbd">X</span> و بعد
+Device Manager) و بخش <strong>System devices</strong> را باز کنید:</p>
+
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>چه می‌بینید</th><th>علت</th><th>راه‌حل</th></tr></thead>
+<tbody>
+<tr>
+  <td>هیچ علامت زردی نیست و همه‌چیز سالم به نظر می‌رسد، ولی تایپ نمی‌شود — با نگه داشتن کلید کار می‌کند.</td>
+  <td><strong>FilterKeys / SlowKeys</strong></td>
+  <td>اجرای معمولی ابزار</td>
+</tr>
+<tr>
+  <td>دستگاه <strong>Surface Serial Hub Driver</strong> علامت زرد <strong>!</strong> دارد و می‌گوید
+      «This device cannot start. (Code 10)».</td>
+  <td><strong>زنجیرهٔ درایور هاب</strong></td>
+  <td><code>-RebuildDriverStack</code></td>
+</tr>
+<tr>
+  <td>نه کیبورد، نه تاچ‌پد، <em>و</em> آیکون باتری هم از گوشهٔ صفحه غیب شده است.</td>
+  <td><strong>زنجیرهٔ درایور هاب</strong></td>
+  <td><code>-RebuildDriverStack</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>هر دو می‌توانند همزمان باشند — به همین دلیل ابزار اول تنظیم دسترس‌پذیری را بررسی می‌کند و بازسازی
+درایور را فقط با یک سوییچ صریح انجام می‌دهد.</p>
+
+<h2>علت دوم: هاب سریال سرفیس</h2>
+
+<p>کیبورد Type Cover یک کیبورد USB نیست. زیر یک زنجیره از دستگاه‌ها hangs است و دستگاه بالای زنجیره
+مالک کل کاور است:</p>
+
+<pre><code>Intel Serial IO GPIO            ACPI\INT34C5
+  └─ Intel Power Engine Plugin  ACPI\INT33A1
+       └─ Intel Serial IO UART  PCI\VEN_8086&amp;DEV_A0A8
+            └─ Surface ACPI Platform Extension   ACPI\MSHW0299
+                 └─ Surface Serial Hub           ACPI\MSHW0084
+                      └─ کیبورد · تاچ‌پد · قلم · اثر انگشت · باتری</code></pre>
+
+<p>وقتی <code>ACPI\MSHW0084</code> با خطای <strong>Code 10</strong>
+(<code>CM_PROB_FAILED_START</code>) بالا نمی‌آید، همهٔ فرزندانش هم غیب می‌شوند. به همین دلیل کیبورد،
+تاچ‌پد و آیکون باتری <em>با هم</em> از بین می‌روند — و این باعث می‌شود خیلی‌ها فکر کنند چند چیز
+همزمان خراب شده است.</p>
+
+<p>چه چیزهایی <strong>حل نمی‌کند</strong>: ری‌استارت کردن دستگاه، Disable و Enable کردن،
+«Update driver»، حذف دستگاه از Device Manager، دستور <code>sfc /scannow</code>،
+<code>DISM /RestoreHealth</code>، یا نصب مجدد بستهٔ فریمور سرفیس. همهٔ این‌ها زنجیرهٔ خراب را
+سر جایش نگه می‌دارند.</p>
+
+<p>چه چیزی <strong>حل می‌کند</strong>: حذف کل زنجیره — هر پنج دستگاه همراه با بسته‌های درایور
+سازنده — و بعد اجازه دادن به ویندوز که از صفر آن را بسازد. ابزار دقیقاً همین کار را می‌کند و اول
+از رجیستری بکاپ می‌گیرد.</p>
+
+<pre><code>BEFORE   hub  Error / CM_PROB_FAILED_START    cover nodes 0/25    keyboards 2   touchpads 0
+AFTER    hub  OK    / CM_PROB_NONE            cover nodes 25/25   keyboards 4   touchpads 1</code></pre>
+
+<p class="sub">اندازه‌گیری‌شده روی Surface Pro 8 با ویندوز ۱۱ نسخهٔ 24H2 که به 25H2 آپدیت شده بود
+(بیلد 26200).</p>
+
+<h2>چطور اجرا کنم؟</h2>
+
+<ol>
+  <li>فایل ZIP را از <a href="https://github.com/soheil202420/surface-type-cover-fix/releases/latest">صفحهٔ
+      ریلیزها</a> دانلود و از حالت فشرده خارج کنید. از داخل ZIP اجرا نکنید.</li>
+  <li>روی <code>Run-Repair.bat</code> دوبار کلیک کنید.</li>
+  <li>در پنجرهٔ User Account Control گزینهٔ <strong>Yes</strong> را بزنید.</li>
+  <li>حدود یک دقیقه صبر کنید. در این مدت کیبورد و تاچ‌پد ساکت می‌شوند — این طبیعی است.</li>
+  <li>چند کلمه سریع تایپ کنید تا مطمئن شوید. کلیدها باید با فشار معمولی ثبت شوند.</li>
+</ol>
+
+<p>اگر خط فرمان را ترجیح می‌دهید، هر مرحله جداگانه در دسترس است:</p>
+
+<pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File .\Fix-SurfaceTypeCover.ps1 -DryRun
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Fix-SurfaceTypeCover.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Fix-SurfaceTypeCover.ps1 -RebuildDriverStack</code></pre>
+
+<p>سوییچ <code>-DryRun</code> همهٔ کارهای برنامه‌ریزی‌شده را فقط چاپ می‌کند و هیچ تغییری نمی‌دهد —
+یک‌بار اجرا کنید تا ببینید ابزار روی دستگاه شما چه چیزهایی را دست خواهد زد.</p>
+
+<h2>اجرای این ابزار امن است؟</h2>
+
+<ul>
+  <li>هیچ تغییری در فریمور، UEFI یا Secure Boot انجام نمی‌شود — هیچ کاری که BitLocker را به حالت
+      ریکاوری ببرد.</li>
+  <li>قبل از هر تغییری، کلیدهای رجیستری در
+      <code>%USERPROFILE%\SurfaceTypeCoverFix\backup-&lt;timestamp&gt;\</code> ذخیره می‌شوند.</li>
+  <li>فقط دستگاه‌های زنجیرهٔ کاور دست‌کاری می‌شوند. درایورهای خود ویندوز مثل
+      <code>intelpep.inf</code> عمداً دست‌نخورده می‌مانند.</li>
+  <li>همهٔ کارها در <code>%USERPROFILE%\SurfaceTypeCoverFix.log</code> ثبت می‌شود.</li>
+  <li>متن‌باز با مجوز MIT و قابل خواندن در
+      <a href="https://github.com/soheil202420/surface-type-cover-fix">گیت‌هاب</a> — قبل از اجرا
+      خودتان بررسی کنید.</li>
+</ul>
+
+<h2>اگر باز هم درست نشد</h2>
+
+<ol>
+  <li>یک بار دیگر با <code>-RebuildDriverStack</code> اجرا کنید، بعد ویندوز را <em>با کاور جدا</em>
+      ری‌استارت کنید و کاور را فقط بعد از بالا آمدن کامل ویندوز وصل کنید.</li>
+  <li>بستهٔ رسمی درایور و فریمور سرفیس را برای مدل دقیق خودتان نصب کنید، ری‌استارت کنید و ابزار را
+      دوباره اجرا کنید.</li>
+  <li><strong>کاور را بیرون از ویندوز تست کنید.</strong> کامل خاموش کنید،
+      <span class="kbd">Volume Up</span> را نگه دارید، <span class="kbd">Power</span> را بزنید و
+      Volume Up را تا آمدن صفحهٔ UEFI نگه دارید، بعد کلیدهای جهت کاور را همان‌جا امتحان کنید.
+      اگر در UEFI هم کار نکرد، عیب سخت‌افزاری است — با پشتیبانی سرفیس تماس بگیرید. هیچ نرم‌افزاری
+      این را حل نمی‌کند و هیچ ابزاری هم نمی‌تواند خودش این را تشخیص دهد.</li>
+</ol>
+
+<h2>پرسش‌های متداول</h2>
+
+<details>
+  <summary>روی مدل سرفیس من کار می‌کند؟</summary>
+  <p>روی هر سرفیسی که کیبورد جداشدنی‌اش از طریق Surface Serial Hub وصل می‌شود کار می‌کند — سرفیس
+  پرو ۷ پلاس، پرو ۸، پرو ۹، Laptop Studio، Laptop ۴ و ۵، و Go ۳ و ۴. این مدل‌ها همان دستگاه‌ها را با
+  همان شناسه‌های ACPI ارائه می‌دهند، پس ترمیم به مدل وابسته نیست. اگر مدل شما در این فهرست نیست، اول
+  با <code>-DryRun</code> اجرا کنید و ببینید <code>ACPI\MSHW0084</code> را پیدا می‌کند یا نه.</p>
+</details>
+
+<details>
+  <summary>چرا کیبورد من فقط وقتی کلیدها را نگه می‌دارم کار می‌کند؟</summary>
+  <p>چون FilterKeys با حالت SlowKeys روشن است، معمولاً با تأخیر حدود ۱۰۰۰ میلی‌ثانیه. ویندوز این
+  مدت صبر می‌کند و بعد کلید را قبول می‌کند، پس هر چیزی که با سرعت عادی تایپ کنید دور ریخته می‌شود.
+  این یک تنظیم دسترس‌پذیری است، نه مشکل درایور — به همین دلیل نصب مجدد درایور هیچ‌وقت کمکی نکرد.</p>
+</details>
+
+<details>
+  <summary>چرا تاچ‌پد کار می‌کند ولی کیبورد نه؟</summary>
+  <p>بسته به علت، دو دلیل مختلف. اگر SlowKeys روشن باشد، فیلتر فقط روی مجموعه‌های ورودی کیبورد
+  اعمال می‌شود و تاچ‌پد به‌عنوان دستگاه اشاره‌گر از آن عبور می‌کند. اگر مشکل از هاب سریال باشد،
+  تاچ‌پد هم از بین می‌رود و آیکون باتری هم غیب می‌شود. کدام الگو را می‌بینید، همان علت شماست.</p>
+</details>
+
+<details>
+  <summary>BitLocker را خراب می‌کند یا صفحهٔ ریکاوری می‌آورد؟</summary>
+  <p>نه. ابزار هیچ تغییری در فریمور، UEFI، Secure Boot یا TPM نمی‌دهد. دستگاه‌ها و بسته‌های درایور
+  را برمی‌دارد و دوباره نصب می‌کند که اندازه‌گیری‌های بوت را تغییر نمی‌دهد. با این حال، قبل از هر
+  کاری روی درایور، کلید ریکاوری‌تان را جایی یادداشت کنید:
+  <code>manage-bde -protectors -get C:</code></p>
+</details>
+
+<details>
+  <summary>باید ویندوز را دوباره نصب کنم؟</summary>
+  <p>نه. نصب مجدد ویندوز رایج‌ترین کاری است که مردم امتحان می‌کنند و لازم نیست — و حتی علت اول را
+  هم حل نمی‌کند، چون FilterKeys یک تنظیم دسترس‌پذیری مربوط به هر کاربر است و بعد از نصب تازه هم
+  می‌تواند از تنظیمات همگام‌شده برگردد. به همین دلیل «ویندوز را عوض کردم و باز برگشت» را زیاد
+  می‌شنوید.</p>
+</details>
+
+<details>
+  <summary>درست شد، ولی بعد از آپدیت بعدی ویندوز دوباره خراب شد.</summary>
+  <p>ابزار را دوباره اجرا کنید — یک‌بارمصرف نیست. آپدیت‌های بزرگ ویندوز می‌توانند زنجیرهٔ درایور را
+  اشتباه بازسازی کنند. اگر تکرار می‌شود، بستهٔ درایور و فریمور سرفیس مدل خودتان را نصب و قبل از
+  آپدیت بزرگ بعدی پین کنید.</p>
+</details>
+
+<details>
+  <summary>نسخهٔ انگلیسی هم هست؟</summary>
+  <p>بله — <a href="/" hreflang="en">راهنمای انگلیسی همین ابزار</a>. خودِ ابزار مستقل از زبان است؛
+  فقط پیام‌هایش انگلیسی چاپ می‌شود.</p>
+</details>
+
+</main>
+
+<footer class="wrap">
+  <p><strong>ترمیم کیبورد سرفیس</strong> — متن‌باز با مجوز MIT. کد و پیگیری مشکلات:
+  <a href="https://github.com/soheil202420/surface-type-cover-fix">github.com/soheil202420/surface-type-cover-fix</a></p>
+  <p>وابسته به مایکروسافت نیست. Surface علامت تجاری Microsoft Corporation است.
+  با مسئولیت خودتان استفاده کنید؛ قبل از اجرا اسکریپت را بخوانید.</p>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Surface Type Cover Fix",
+      "alternateName": "ترمیم کیبورد سرفیس",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "url": "https://surface.soheil.best/fa/",
+      "downloadUrl": "https://github.com/soheil202420/surface-type-cover-fix/releases/latest",
+      "softwareVersion": "1.0.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "inLanguage": "fa-IR",
+      "description": "ترمیم کیبورد تایپ کاور سرفیس که شناسایی نمی‌شود یا فقط با نگه داشتن کلیدها تایپ می‌کند. رفع تنظیم FilterKeys و خطای Code 10 درایور Surface Serial Hub.",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "fa-IR",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "چرا کیبورد سرفیس فقط با نگه داشتن کلیدها کار می‌کند؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "چون قابلیت دسترس‌پذیری FilterKeys با حالت SlowKeys روشن است، معمولاً با تأخیر حدود ۱۰۰۰ میلی‌ثانیه. ویندوز این مدت صبر می‌کند و بعد کلید را قبول می‌کند، پس هر چیزی که با سرعت عادی تایپ کنید دور ریخته می‌شود. مشکل درایور نیست و خاموش کردن FilterKeys فوراً تایپ را برمی‌گرداند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چرا تاچ‌پد سرفیس کار می‌کند ولی کیبورد تایپ نمی‌کند؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "اگر SlowKeys روشن باشد فیلتر فقط روی ورودی کیبورد اعمال می‌شود و تاچ‌پد به عنوان دستگاه اشاره‌گر از آن عبور می‌کند. اگر به جای آن Surface Serial Hub با کد خطای 10 خراب شده باشد، تاچ‌پد و آیکون باتری هم با هم غیب می‌شوند. همین تفاوت الگو، علت را مشخص می‌کند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "خطای Code 10 درایور Surface Serial Hub را چطور رفع کنم؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "کل زنجیره دستگاه را با هم حذف کنید: Surface Serial Hub با شناسه ACPI\\MSHW0084، Surface ACPI Platform Extension با شناسه ACPI\\MSHW0299، Intel Serial IO UART، Intel Power Engine Plugin با شناسه ACPI\\INT33A1 و Intel Serial IO GPIO با شناسه ACPI\\INT34C5، همراه با بسته‌های درایور oemNN.inf آن‌ها، سپس اسکن مجدد و نصب دوباره درایورهای پلتفرم اکستنشن و هاب سرفیس. ری‌استارت دستگاه، آپدیت درایور، sfc /scannow و DISM این را حل نمی‌کنند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا باید ویندوز را دوباره نصب کنم تا کیبورد سرفیس درست شود؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نه. نصب مجدد لازم نیست و حتی شایع‌ترین علت را هم حل نمی‌کند، چون FilterKeys یک تنظیم دسترس‌پذیری مربوط به هر کاربر است که بعد از نصب تازه هم می‌تواند از تنظیمات همگام‌شده برگردد."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
