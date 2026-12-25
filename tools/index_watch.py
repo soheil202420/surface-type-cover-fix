@@ -43,20 +43,36 @@ LOG = os.path.join(STATE_DIR, "indexwatch.log")
 HOST = "surface.soheil.best"
 CDP = os.environ.get("CDP_URL", "http://127.0.0.1:9333")
 
-CONTROL_QUERY = "ifixit surface kickstand"
-CONTROL_NEEDLE = "ifixit"
+# A control query is the foundation of the whole measurement: it proves the SERP
+# we read is a real one. That makes it a single point of failure, and on
+# 2026-12-25 Bing started returning an empty shell for "ifixit surface
+# kickstand" from this IP while a generic query still returned 10 results — a
+# throttle, not a dead browser. One control query therefore cannot distinguish
+# "Bing is throttling us" from "the site is not indexed", and that ambiguity is
+# exactly what made this watcher useless in the first place. Try several; the
+# first that paints a SERP is enough.
+CONTROL_QUERIES = [
+    ("microsoft surface pro 9", "microsoft"),
+    ("ifixit surface kickstand", "ifixit"),
+    ("surface type cover driver", "microsoft"),
+]
 
 PROBES = [
     ("site: bare domain", HOST, HOST),
     ("site: exact title",
      '"Surface Type Cover Not Working? Keyboard Only Types When Held"', HOST),
+    # The hub page targets a query that gets real volume ("code 10"), so it is
+    # the likeliest of our pages to be found independently of the brand. Title
+    # match on it is a better early signal than a second brand-shaped query.
+    ("site: hub page title",
+     '"Surface Serial Hub Code 10"', HOST),
     ("repo: github", "soheil202420 surface-type-cover-fix", "github.com/soheil202420"),
 ]
 
 # A hit on the GitHub repo or gist means the *project* is indexed, NOT the site.
 # Reporting both together as "INDEXED" was a real false positive on 2026-12-25:
 # Bing had the repo and the gist while both site probes returned zero.
-SITE_PROBES = {"site: bare domain", "site: exact title"}
+SITE_PROBES = {"site: bare domain", "site: exact title", "site: hub page title"}
 
 # True once Bing has actually painted a SERP. `readyState === 'complete'` is NOT
 # a valid signal: results arrive by XHR after the document reports complete, so
@@ -246,16 +262,24 @@ def main():
         log("  SKIP: no usable tab")
         return 0
 
-    ctrl_urls, ctrl_err = probe(tab, CONTROL_QUERY)
-    control_ok = bool(ctrl_err is None
-                      and any(CONTROL_NEEDLE in u for u in ctrl_urls))
-    if ctrl_err:
-        log(f"  control FAILED: {ctrl_err}")
-    elif not control_ok:
-        log(f"  control got {len(ctrl_urls)} url(s), none matching "
-            f"'{CONTROL_NEEDLE}' -> probe unreliable")
-    else:
-        log(f"  control ok ({len(ctrl_urls)} result(s) on a known query)")
+    # Control first: try each candidate until one paints a real SERP. The first
+    # success proves the measurement channel, which is all we need from it.
+    control_ok = False
+    ctrl_err = None
+    ctrl_used = None
+    for cq, cneedle in CONTROL_QUERIES:
+        ctrl_urls, ctrl_err = probe(tab, cq)
+        if ctrl_err is None and any(cneedle in u for u in ctrl_urls):
+            control_ok = True
+            ctrl_used = cq
+            log(f"  control ok ({len(ctrl_urls)} result(s) for '{cq}')")
+            break
+        log(f"  control miss ('{cq}'): "
+            f"{ctrl_err or str(len(ctrl_urls)) + ' url(s), none matching'}")
+        time.sleep(2)
+    if not control_ok:
+        log(f"  control FAILED on all {len(CONTROL_QUERIES)} candidates "
+            f"-> probe unreliable")
 
     results = {}
     for label, q, needle in PROBES:
@@ -280,6 +304,7 @@ def main():
     state = {"last_check": datetime.now(timezone.utc).isoformat(timespec="seconds"),
              "probe": "bing-via-local-browser",
              "control_ok": control_ok,
+             "control_query": ctrl_used,
              "results": results,
              "total": total,
              "indexed": total > 0,
