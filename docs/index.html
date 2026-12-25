@@ -94,6 +94,7 @@
   .kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:2px;
        border-radius:6px;padding:1px 7px;font-size:13px;font-family:var(--mono);background:var(--card)}
 </style>
+<link rel="stylesheet" href="/assets/member-form.css">
 </head>
 <body>
 
@@ -321,6 +322,39 @@ see what the tool will touch on your machine.</p>
   Source and issue tracker: <a href="https://github.com/soheil202420/surface-type-cover-fix">github.com/soheil202420/surface-type-cover-fix</a></p>
   <p>Not affiliated with Microsoft. Surface is a trademark of Microsoft Corporation.
   Use at your own risk; read the script before running it.</p>
+<!-- member-block:start -->
+<section class="member" lang="en">
+  <h2>Get told when this tool changes</h2>
+  <p class="member-sub">Windows updates break this in new ways every few months. Leave your address and you will get one short email when the tool or this page is updated — nothing else, ever.</p>
+  <form id="member-form" data-lang="en" method="post"
+        action="https://members.soheil.best/api/subscribe">
+    <div class="row">
+      <div class="field">
+        <label for="member-email-en">Email address</label>
+        <input id="member-email-en" name="email" type="email" required
+               autocomplete="email" inputmode="email" placeholder="you@example.com">
+      </div>
+      <div class="field">
+        <label for="member-fault-en">Which fault did you have?</label>
+        <select id="member-fault-en" name="fault">
+          <option value="">Not sure / both</option>
+          <option value="hold-keys">Keyboard only types while held (FilterKeys)</option>
+          <option value="serial-hub">Surface Serial Hub / Code 10</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="member-model-en">Surface model (optional)</label>
+        <input id="member-model-en" name="model" type="text" maxlength="60"
+               placeholder="Surface Pro 7">
+      </div>
+    </div>
+    <button type="submit">Keep me posted</button>
+    <p id="member-msg" class="member-msg" hidden></p>
+    <p class="member-fine">Double opt-in: you will get one email asking you to confirm. No tracking pixels, no sharing, unsubscribe in one click.</p>
+  </form>
+</section>
+<!-- member-block:end -->
+
 </footer>
 
 <script type="application/ld+json">
@@ -400,5 +434,6 @@ see what the tool will touch on your machine.</p>
   ]
 }
 </script>
+<script src="/assets/member-form.js" defer></script>
 </body>
 </html>
