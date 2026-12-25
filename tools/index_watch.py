@@ -206,8 +206,13 @@ def navigate(ws_url, url):
 
 def probe(tab, query):
     url = "https://www.bing.com/search?q=" + urllib.parse.quote_plus(query)
+    # One retry: a single tab occasionally misses the SERP poll (slow XHR or a
+    # transient navigation), and reporting "navigation failed" for a probe that
+    # would work on the next try makes the watcher look broken.
     if not navigate(tab["webSocketDebuggerUrl"], url):
-        return [], "navigation failed"
+        time.sleep(2)
+        if not navigate(tab["webSocketDebuggerUrl"], url):
+            return [], "navigation failed"
     raw = evaluate(tab["webSocketDebuggerUrl"], READ_SERP)
     if not raw:
         return [], "read failed"
