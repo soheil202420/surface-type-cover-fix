@@ -6,7 +6,6 @@
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://surface.soheil.best/"/>
     <xhtml:link rel="alternate" hreflang="fa" href="https://surface.soheil.best/fa/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://surface.soheil.best/"/>
   </url>
@@ -16,17 +15,31 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://surface.soheil.best/"/>
-    <xhtml:link rel="alternate" hreflang="fa" href="https://surface.soheil.best/fa/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://surface.soheil.best/fa/"/>
+  </url>
+  <url>
+    <loc>https://surface.soheil.best/serial-hub/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://surface.soheil.best/fa/serial-hub/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://surface.soheil.best/"/>
+  </url>
+  <url>
+    <loc>https://surface.soheil.best/fa/serial-hub/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://surface.soheil.best/serial-hub/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://surface.soheil.best/fa/"/>
   </url>
   <url>
     <loc>https://surface.soheil.best/hold-keys/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://surface.soheil.best/hold-keys/"/>
     <xhtml:link rel="alternate" hreflang="fa" href="https://surface.soheil.best/fa/hold-keys/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://surface.soheil.best/hold-keys/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://surface.soheil.best/"/>
   </url>
   <url>
     <loc>https://surface.soheil.best/fa/hold-keys/</loc>
@@ -34,7 +47,22 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://surface.soheil.best/hold-keys/"/>
-    <xhtml:link rel="alternate" hreflang="fa" href="https://surface.soheil.best/fa/hold-keys/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://surface.soheil.best/hold-keys/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://surface.soheil.best/fa/"/>
+  </url>
+  <url>
+    <loc>https://surface.soheil.best/privacy/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://surface.soheil.best/fa/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://surface.soheil.best/"/>
+  </url>
+  <url>
+    <loc>https://surface.soheil.best/fa/privacy/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://surface.soheil.best/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://surface.soheil.best/fa/"/>
   </url>
 </urlset>
