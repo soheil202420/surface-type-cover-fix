@@ -236,6 +236,53 @@ $hub | ForEach-Object { Enable-PnpDevice  -InstanceId $_.InstanceId -Confirm:$fa
   <li><a href="/serial-hub/">This page in English</a></li>
 </ul>
 
+<!-- faq-jsonld -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "inLanguage": "fa",
+      "url": "https://surface.soheil.best/fa/serial-hub/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "نصب دوباره ویندوز درستش می‌کند؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "معمولاً نه، و چند ساعت وقت می‌برد. کد ۱۰ مشکل وضعیت یا فریمور است؛ نصب تمیز وضعیت را یک بار ریست می‌کند، پس خطا بعد از همان آپدیت برمی‌گردد. اول خاموشی واقعی و ریست دستگاه را امتحان کنید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "قلم هم همزمان از کار افتاد — این نشانه است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله، و نشانه مفیدی است. قلم و تایپ‌کاور از یک هاب استفاده می‌کنند. اگر هر دو با هم افتادند، هاب تنها توضیح است و کاور سالم است. اگر فقط کیبورد افتاد و قلم سالم است، به کاور و کانکتورش نگاه کنید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Device Manager اصلاً Surface Serial Hub نشان نمی‌دهد",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "پس این خطای کد ۱۰ نیست. هابی که حتی زیر Show hidden devices ظاهر نمی‌شود، به مشکل اتصال فیزیکی یا بسته درایور گمشده اشاره دارد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "در این فاصله از کیبورد روی صفحه استفاده کنم؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله: Settings, Accessibility, Keyboard, On-screen keyboard یا کلیدهای Win+Ctrl+O. این راه‌حل نیست، ولی تا وقتی مراحل را طی می‌کنید دستگاه را قابل استفاده نگه می‌دارد."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <!-- member-block:start -->
 <section class="member" lang="fa" dir="rtl">
   <h2>از تغییرات این ابزار باخبر شوید</h2>
