@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surface Serial Hub Code 10 — Why the Type Cover Stops, and the Fix</title>
+<meta name="description" content="Surface Serial Hub shows Code 10 (device cannot start) in Device Manager and the Type Cover stops responding. Here is why the hub fails after a firmware or Windows update, how to confirm it, and how to reset it without reinstalling Windows.">
+<meta name="keywords" content="surface serial hub code 10, surface serial hub driver, MSHW0084 code 10, surface type cover device cannot start, surface pen and keyboard stopped, surface serial hub fix, code 10 device cannot start">
+<link rel="canonical" href="https://surface.soheil.best/serial-hub/">
+<link rel="alternate" hreflang="en" href="https://surface.soheil.best/serial-hub/">
+<link rel="alternate" hreflang="fa" href="https://surface.soheil.best/fa/serial-hub/">
+<link rel="alternate" hreflang="x-default" href="https://surface.soheil.best/serial-hub/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Surface Serial Hub Code 10 — cause and fix">
+<meta property="og:description" content="Code 10 on the Surface Serial Hub is a driver state problem, not dead hardware. How to confirm it and reset it.">
+<meta property="og:url" content="https://surface.soheil.best/serial-hub/">
+<meta property="og:image" content="https://surface.soheil.best/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{--bg:#fbfbfd;--fg:#14161a;--muted:#5c6470;--line:#e3e6ec;--accent:#0b6bcb;
+        --accent-soft:#eaf2fd;--ok:#0f7a4a;--card:#fff;--warn:#b4441c;
+        --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  @media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e8ebf0;--muted:#98a2b3;
+    --line:#242a34;--accent:#6cb0ff;--accent-soft:#16243a;--ok:#4ad295;--card:#141920;
+    --warn:#f0855c}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+       font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  header{padding:18px 0;border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .brand{font-weight:700}
+  nav a{color:var(--accent);text-decoration:none;font-size:14px;margin-inline-start:16px}
+  h1{font-size:clamp(24px,4vw,34px);line-height:1.28;letter-spacing:-.02em;margin:34px 0 14px}
+  .lede{font-size:17.5px;color:var(--muted);margin:0 0 26px}
+  h2{font-size:20px;margin:36px 0 12px;letter-spacing:-.01em}
+  h3{font-size:16.5px;margin:24px 0 8px}
+  p,li{font-size:15.5px}
+  ul,ol{padding-inline-start:22px}
+  li{margin:7px 0}
+  code{font-family:var(--mono);font-size:.88em;background:var(--accent-soft);
+       padding:2px 6px;border-radius:5px}
+  pre{background:var(--card);border:1px solid var(--line);border-radius:10px;
+      padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.65}
+  pre code{background:none;padding:0;font-size:inherit}
+  .note,.warn{border-radius:10px;padding:14px 18px;margin:22px 0;font-size:15px}
+  .note{background:var(--accent-soft);border-inline-start:3px solid var(--accent)}
+  .warn{background:var(--accent-soft);border-inline-start:3px solid var(--warn)}
+  .note p,.warn p{margin:6px 0}
+  .ok{color:var(--ok);font-weight:600}
+  .bad{color:var(--warn);font-weight:600}
+  .cta{background:var(--card);border:1px solid var(--line);border-radius:14px;
+       padding:22px 24px;margin:26px 0}
+  .cta h2{margin:0 0 8px}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;
+       font-weight:650;padding:12px 22px;border-radius:10px;margin:10px 0 4px}
+  .tbl-wrap{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14.5px}
+  th,td{border:1px solid var(--line);padding:9px 12px;text-align:start;vertical-align:top}
+  th{background:var(--accent-soft);font-weight:650}
+  footer{border-top:1px solid var(--line);margin-top:56px;padding:24px 0 36px;
+         color:var(--muted);font-size:13.5px}
+  a{color:var(--accent)}
+</style>
+<link rel="stylesheet" href="/assets/member-form.css">
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">Surface Type Cover Fix</div>
+  <nav><a href="/">Full guide</a><a href="/hold-keys/">Holding keys?</a>
+       <a href="/fa/">فارسی</a>
+       <a href="https://github.com/soheil202420/surface-type-cover-fix">GitHub</a></nav>
+</div></header>
+
+<main class="wrap">
+
+<h1>Surface Serial Hub shows Code 10 and the Type Cover stops</h1>
+
+<p class="lede">Device Manager lists <strong>Surface Serial Hub</strong> (or <strong>Surface Serial
+Hub Driver</strong>) with a yellow triangle and <em>“This device cannot start. (Code 10)”</em>.
+The Type Cover is attached, the backlight may even light up, and no key does anything. The hub is
+not physically broken — it failed to start, and that is a different thing.</p>
+
+<div class="note">
+  <p><strong>The test that separates the two faults:</strong> hold a single key for two full
+  seconds.</p>
+  <p>Letter appears → it is <a href="/hold-keys/">FilterKeys SlowKeys</a>, a completely different
+  problem, and the hub is fine.</p>
+  <p>Nothing appears at all, in any app → keep reading; this is the hub.</p>
+</div>
+
+<h2>What Code 10 actually means</h2>
+
+<p>Code 10 is <em>“the device cannot start”</em>. Windows found the device, matched a driver, tried
+to start it, and the start failed. It is not Code 43 (device reported a problem), not Code 28
+(no driver), and not “unknown device”. That distinction matters, because it tells you the device is
+present on the bus and reachable — the failure is in its startup sequence.</p>
+
+<p>On Surface hardware the keyboard, touchpad, and pen all sit behind one component: the
+<strong>Surface Serial Hub</strong>, a Serial Peripheral Interface hub on the board. USB, Bluetooth
+and the rest of the machine are unaffected by its failure, which is why the tablet still works
+perfectly as a tablet and only the Type Cover seems dead.</p>
+
+<p>Three things put it into this state, in order of how often they are actually the cause:</p>
+
+<ol>
+  <li><strong>A firmware or Windows update replaced the hub driver while an instance was
+      running.</strong> The new driver is registered but an old instance is still bound to the
+      hardware, so the start fails on the stale handle. This is the single most common cause after
+      a cumulative update.</li>
+  <li><strong>The hub was put into a low-power state and never resumed.</strong> Fast Startup and
+      modern standby both leave devices in a pre-boot state; a hub that does not get its resume
+      signal back stays down until the power state is fully torn down.</li>
+  <li><strong>A second, phantom copy of the device.</strong> Windows sometimes keeps a hidden
+      duplicate from a previous driver version. The visible one fails to start while the hidden
+      one holds the resources.</li>
+</ol>
+
+<h2>Confirm it before changing anything</h2>
+
+<p>Open PowerShell as administrator and list every device whose problem code is non-zero, along
+with its hardware ID. This reads the live device tree, so a healthy machine prints nothing:</p>
+
+<pre><code>Get-PnpDevice | Where-Object { $_.Status -ne 'OK' } |
+  Select-Object Status, Class, FriendlyName, InstanceId, Problem |
+  Format-Table -AutoSize
+
+# and specifically for the Surface hub:
+Get-PnpDevice -Class System | Where-Object { $_.FriendlyName -match 'Surface Serial Hub' } |
+  Select-Object Status, FriendlyName, InstanceId, Problem</code></pre>
+
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>What you see</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td><code>Status Error</code>, <code>Problem 10</code></td>
+    <td>The fault this page is about. The hub is present but will not start.</td></tr>
+<tr><td>Nothing printed at all</td>
+    <td class="ok">The hub is healthy.</td></tr>
+<tr><td><code>Problem 43</code></td>
+    <td>The device started and then reported a failure — usually power delivery, sometimes a
+        genuinely failing cable or connector.</td></tr>
+<tr><td><code>Problem 28</code></td>
+    <td>No driver installed. Reinstall the Surface firmware/driver package instead of resetting.</td></tr>
+<tr><td>Two entries, one <code>Status Unknown</code></td>
+    <td>Phantom duplicate — cause 3 above. Show hidden devices and remove the stale one.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Reset the hub — the part that usually works</h2>
+
+<h3>1. A real power cycle, not a restart</h3>
+<p>Restart does not clear this because of Fast Startup and modern standby: the kernel is hibernated,
+not reinitialised, so the device state survives. Shut down fully, then hold the power button for
+about 20 seconds to drain the rail, and boot. On many units this alone brings the hub back — and if
+it does, that tells you the fault is in the power state, not the driver.</p>
+
+<h3>2. Rescan the device tree</h3>
+<p>In Device Manager, <em>Action → Scan for hardware changes</em>. The Surface Serial Hub entry
+usually changes status without a reboot. On the command line the same thing is:</p>
+
+<pre><code>pnputil /scan-devices</code></pre>
+
+<h3>3. Remove the phantom copy, then restart the hub</h3>
+<pre><code># reveal hidden devices first: Device Manager → View → Show hidden devices
+# then, for each stale Surface Serial Hub instance that is NOT currently present:
+pnputil /remove-device "&lt;InstanceId&gt;"
+
+# restart the live one
+$hub = Get-PnpDevice | Where-Object { $_.FriendlyName -match 'Surface Serial Hub' -and $_.Status -eq 'Error' }
+$hub | ForEach-Object { Disable-PnpDevice -InstanceId $_.InstanceId -Confirm:$false }
+$hub | ForEach-Object { Enable-PnpDevice  -InstanceId $_.InstanceId -Confirm:$false }</code></pre>
+
+<div class="warn">
+  <p><strong>Do not remove the driver package</strong> (<code>pnputil /delete-driver</code>) while
+  the device is in this state. The hub is the path the Type Cover and pen talk through; removing
+  the package can leave the machine with no keyboard at all until the Surface firmware installer
+  runs again. Remove the <em>device instance</em>, not the driver.</p>
+</div>
+
+<h2>The free repair tool</h2>
+
+<div class="cta">
+  <h2>Does all of the above in one step</h2>
+  <p>Reads the live FilterKeys state and every non-OK device, backs up the relevant registry keys,
+  resets the Surface Serial Hub, and prints exactly what it changed. A <code>.bat</code> launcher
+  and one PowerShell script, no installer.</p>
+  <a class="btn" href="https://github.com/soheil202420/surface-type-cover-fix/releases/latest">Download the tool</a>
+  <p style="font-size:13.5px;color:var(--muted);margin-bottom:0">Open source, MIT.
+  <a href="https://github.com/soheil202420/surface-type-cover-fix">Read the script first</a> if you
+  prefer — it is short on purpose.</p>
+</div>
+
+<h2>When Code 10 is not a driver problem</h2>
+
+<p>If the hub returns after every reboot and Code 10 comes back within minutes, the pattern points
+at hardware or firmware rather than state:</p>
+
+<ul>
+  <li><strong>Firmware.</strong> Install the Surface firmware/driver package for your exact model
+      from Microsoft's <em>Surface app</em> or the model's download page. A hub firmware mismatch
+      reproduces Code 10 reliably.</li>
+  <li><strong>The connector.</strong> Clean the pogo pins on both the cover and the tablet with
+      isopropyl alcohol and reseat firmly. A marginal contact can present as a start failure
+      because the hub resets during enumeration.</li>
+  <li><strong>The cover itself.</strong> If the hub stays healthy with the cover detached and only
+      fails when it is attached, the cover is drawing the fault.</li>
+  <li><strong>Genuine hardware failure.</strong> If the hub never starts regardless of driver,
+      firmware, and a full power drain, that is a board-level fault and no script will fix it.</li>
+</ul>
+
+<h2>Common questions</h2>
+
+<h3>Will reinstalling Windows fix it?</h3>
+<p>Usually not, and it costs hours. Code 10 is a state or firmware problem; a clean install resets
+the state once, so the fault often returns after the same update. Try the power cycle and device
+reset first.</p>
+
+<h3>My pen stopped working at the same time — is that a clue?</h3>
+<p>Yes, and a useful one. The pen and the Type Cover share the hub. If both stopped together, the
+hub is the single explanation and the cover is fine. If only the keyboard stopped and the pen is
+fine, look at the cover and its connector instead.</p>
+
+<h3>Device Manager shows no Surface Serial Hub at all</h3>
+<p>Then this is not a Code 10 fault. With the cover attached, a hub that does not appear even under
+<em>Show hidden devices</em> points to a physical connection problem or a missing driver package
+— see <a href="/">the full guide</a>.</p>
+
+<h3>Can I use the on-screen keyboard meanwhile?</h3>
+<p>Yes: <em>Settings → Accessibility → Keyboard → On-screen keyboard</em>, or press
+<code>Win</code>+<code>Ctrl</code>+<code>O</code>. It is not a fix, but it keeps the machine
+usable while you work through the steps.</p>
+
+<h2>More detail</h2>
+<ul>
+  <li><a href="/">The full guide</a> — both faults side by side, and how to tell them apart.</li>
+  <li><a href="/hold-keys/">Keyboard types only while held</a> — the FilterKeys fault, which is
+      <em>not</em> this one.</li>
+  <li><a href="/fa/serial-hub/">همین صفحه به فارسی</a></li>
+</ul>
+
+<!-- member-block:start -->
+<section class="member" lang="en">
+  <h2>Get told when this tool changes</h2>
+  <p class="member-sub">Windows updates break this in new ways every few months. Leave your
+  address and you will get one short email when the tool or this page is updated — nothing else,
+  ever.</p>
+  <form id="member-form" data-lang="en" method="post"
+        action="https://members.soheil.best/api/subscribe">
+    <div class="row">
+      <div class="field">
+        <label for="member-email-en">Email address</label>
+        <input id="member-email-en" name="email" type="email" required
+               autocomplete="email" inputmode="email" placeholder="you@example.com">
+      </div>
+      <div class="field">
+        <label for="member-fault-en">Which fault did you have?</label>
+        <select id="member-fault-en" name="fault">
+          <option value="">Not sure / both</option>
+          <option value="hold-keys">Keyboard only types while held (FilterKeys)</option>
+          <option value="serial-hub">Surface Serial Hub / Code 10</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="member-model-en">Surface model (optional)</label>
+        <input id="member-model-en" name="model" type="text" maxlength="60"
+               placeholder="Surface Pro 7">
+      </div>
+    </div>
+    <button type="submit">Keep me posted</button>
+    <p id="member-msg" class="member-msg" hidden></p>
+    <p class="member-fine">Double opt-in: you will get one email asking you to confirm. No
+    tracking pixels, no sharing, unsubscribe in one click.</p>
+  </form>
+</section>
+<!-- member-block:end -->
+
+</main>
+
+<footer class="wrap">
+  <p><strong>Surface Type Cover Fix</strong> — open source, MIT licensed.
+  Source: <a href="https://github.com/soheil202420/surface-type-cover-fix">github.com/soheil202420/surface-type-cover-fix</a></p>
+  <p>Not affiliated with Microsoft. Surface is a trademark of Microsoft Corporation.
+  Use at your own risk; read the script before running it.
+  · <a href="/privacy/">Privacy</a></p>
+  <p style="font-size:12.5px">Updated 2026-12-25</p>
+</footer>
+<script src="/assets/member-form.js" defer></script>
+</body>
+</html>
