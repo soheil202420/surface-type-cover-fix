@@ -102,7 +102,8 @@ def add_privacy_link(s):
         return s, False
 
     label = "حریم خصوصی" if 'lang="fa"' in s[:400] else "Privacy"
-    ins = f' · <a href="/privacy/">{label}</a>'
+    href = "/fa/privacy/" if 'lang="fa"' in s[:400] else "/privacy/"
+    ins = f' · <a href="{href}">{label}</a>'
     footer = footer[:last_p] + ins + footer[last_p:]
     return s[:fi] + footer + s[fe:], True
 
