@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سرفیس سریال هاب کد ۱۰ — چرا تایپ‌کاور از کار می‌افتد و راه‌حلش</title>
+<meta name="description" content="اگر در Device Manager کنید Surface Serial Hub با خطای کد ۱۰ (دستگاه نمی‌تواند شروع شود) دارد و کیبورد تایپ‌کاور کار نمی‌کند، مشکل سخت‌افزاری نیست. علت، تست تشخیص، و ریست کردن هاب بدون نصب دوباره ویندوز.">
+<meta name="keywords" content="سرفیس سریال هاب کد ۱۰, surface serial hub کد 10, MSHW0084, خطای کد 10 دستگاه, کیبورد سرفیس کار نمی کند, تایپ کاور سرفیس, device cannot start کد 10">
+<link rel="canonical" href="https://surface.soheil.best/fa/serial-hub/">
+<link rel="alternate" hreflang="en" href="https://surface.soheil.best/serial-hub/">
+<link rel="alternate" hreflang="fa" href="https://surface.soheil.best/fa/serial-hub/">
+<link rel="alternate" hreflang="x-default" href="https://surface.soheil.best/serial-hub/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="سرفیس سریال هاب کد ۱۰ — علت و راه‌حل">
+<meta property="og:description" content="کد ۱۰ روی Surface Serial Hub مشکل وضعیت درایور است، نه سخت‌افزار مرده. چطور مطمئن شوید و چطور ریستش کنید.">
+<meta property="og:url" content="https://surface.soheil.best/fa/serial-hub/">
+<meta property="og:image" content="https://surface.soheil.best/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{--bg:#fbfbfd;--fg:#14161a;--muted:#5c6470;--line:#e3e6ec;--accent:#0b6bcb;
+        --accent-soft:#eaf2fd;--ok:#0f7a4a;--card:#fff;--warn:#b4441c;
+        --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  @media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e8ebf0;--muted:#98a2b3;
+    --line:#242a34;--accent:#6cb0ff;--accent-soft:#16243a;--ok:#4ad295;--card:#141920;
+    --warn:#f0855c}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+       font:16px/1.9 Tahoma,"Segoe UI",-apple-system,Roboto,Arial,sans-serif}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  header{padding:18px 0;border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .brand{font-weight:700}
+  nav a{color:var(--accent);text-decoration:none;font-size:14px;margin-inline-start:16px}
+  h1{font-size:clamp(23px,4vw,32px);line-height:1.5;margin:34px 0 14px}
+  .lede{font-size:17px;color:var(--muted);margin:0 0 26px}
+  h2{font-size:20px;margin:36px 0 12px}
+  h3{font-size:16.5px;margin:24px 0 8px}
+  p,li{font-size:15.5px}
+  ul,ol{padding-inline-start:22px}
+  li{margin:7px 0}
+  code{font-family:var(--mono);font-size:.85em;background:var(--accent-soft);
+       padding:2px 6px;border-radius:5px;direction:ltr;display:inline-block}
+  pre{background:var(--card);border:1px solid var(--line);border-radius:10px;
+      padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.65;direction:ltr;text-align:left}
+  pre code{background:none;padding:0;font-size:inherit;display:block}
+  .note,.warn{border-radius:10px;padding:14px 18px;margin:22px 0;font-size:15px}
+  .note{background:var(--accent-soft);border-inline-start:3px solid var(--accent)}
+  .warn{background:var(--accent-soft);border-inline-start:3px solid var(--warn)}
+  .note p,.warn p{margin:6px 0}
+  .ok{color:var(--ok);font-weight:600}
+  .cta{background:var(--card);border:1px solid var(--line);border-radius:14px;
+       padding:22px 24px;margin:26px 0}
+  .cta h2{margin:0 0 8px}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;
+       font-weight:650;padding:12px 22px;border-radius:10px;margin:10px 0 4px}
+  .tbl-wrap{overflow-x:auto;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:14.5px}
+  th,td{border:1px solid var(--line);padding:9px 12px;text-align:start;vertical-align:top}
+  th{background:var(--accent-soft);font-weight:650}
+  footer{border-top:1px solid var(--line);margin-top:56px;padding:24px 0 36px;
+         color:var(--muted);font-size:13.5px}
+  a{color:var(--accent)}
+</style>
+<link rel="stylesheet" href="/assets/member-form.css">
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">ترمیم کیبورد سرفیس</div>
+  <nav><a href="/fa/">راهنمای کامل</a><a href="/fa/hold-keys/">نگه داشتن کلید؟</a>
+       <a href="/serial-hub/" hreflang="en">English</a>
+       <a href="https://github.com/soheil202420/surface-type-cover-fix">گیت‌هاب</a></nav>
+</div></header>
+
+<main class="wrap">
+
+<h1>سرفیس سریال هاب کد ۱۰ می‌دهد و تایپ‌کاور از کار افتاده</h1>
+
+<p class="lede">در Device Manager دستگاه <strong>Surface Serial Hub</strong> با مثلث زرد و
+پیام <em>«این دستگاه نمی‌تواند شروع شود. (کد ۱۰)»</em> دیده می‌شود. تایپ‌کاور وصل است،
+حتی ممکن است بک‌لایتش روشن شود، ولی هیچ کلیدی کار نمی‌کند. هاب فیزیکی خراب نشده —
+<strong>شروع نشده</strong>، و این دو با هم فرق دارند.</p>
+
+<div class="note">
+  <p><strong>آزمایشی که دو مشکل را از هم جدا می‌کند:</strong> یک کلید را دو ثانیهٔ کامل نگه دارید.</p>
+  <p>حرف ظاهر شد ← مشکل <a href="/fa/hold-keys/">FilterKeys SlowKeys</a> است، موضوعی کاملاً
+  متفاوت، و هاب سالم است.</p>
+  <p>هیچ چیزی در هیچ برنامه‌ای نیامد ← همین صفحه را ادامه بدهید؛ مشکل هاب است.</p>
+</div>
+
+<h2>کد ۱۰ در واقع چه معنایی دارد</h2>
+
+<p>کد ۱۰ یعنی «دستگاه نمی‌تواند شروع شود». ویندوز دستگاه را پیدا کرده، درایور را تطبیق داده،
+تلاش کرده شروعش کند و شروع شکست خورده. این کد ۴۳ نیست (دستگاه مشکل گزارش کرده)، کد ۲۸ هم
+نیست (درایور ندارد)، و «دستگاه ناشناس» هم نیست. همین تفاوت مهم است: می‌گوید دستگاه روی باس
+حاضر و در دسترس است و شکست در مرحلهٔ راه‌اندازی آن رخ داده.</p>
+
+<p>روی سخت‌افزار سرفیس، کیبورد، تاچ‌پد و قلم همه پشت یک قطعه هستند: <strong>Surface Serial
+Hub</strong> که یک هاب SPI روی برد است. USB، بلوتوث و بقیهٔ دستگاه تحت تأثیر خرابی آن نیستند —
+به همین دلیل تبلت کامل کار می‌کند و فقط تایپ‌کاور مرده به نظر می‌رسد.</p>
+
+<p>سه چیز آن را به این وضعیت می‌اندازد، به ترتیب شیوع واقعی:</p>
+
+<ol>
+  <li><strong>آپدیت فریمور یا ویندوز درایور هاب را وقتی یک نمونه در حال اجرا بود عوض
+      کرده.</strong> درایور جدید ثبت شده ولی نمونهٔ قدیمی هنوز به سخت‌افزار بسته است، پس
+      شروع با هندل کهنه شکست می‌خورد. شایع‌ترین علت بعد از آپدیت تجمعی همین است.</li>
+  <li><strong>هاب به حالت کم‌مصرف رفته و هرگز بیدار نشده.</strong> Fast Startup و استندبای
+      مدرن دستگاه‌ها را در حالت پیش از بوت نگه می‌دارند؛ هابی که سیگنال بازگشت نمی‌گیرد
+      خاموش می‌ماند تا وضعیت برق کامل تخلیه شود.</li>
+  <li><strong>یک کپی شبح (phantom) از دستگاه.</strong> ویندوز گاهی نسخهٔ پنهانی از درایور
+      قبلی نگه می‌دارد. آنکه دیده می‌شود شروع نمی‌شود و آنکه پنهان است منابع را گرفته.</li>
+</ol>
+
+<h2>قبل از هر تغییری مطمئن شوید</h2>
+
+<p>PowerShell را به‌عنوان Administrator باز کنید و هر دستگاهی که کد مشکلش صفر نیست را با
+مشخصهٔ سخت‌افزاری‌اش فهرست کنید. این درخت زندهٔ دستگاه‌ها را می‌خواند، پس روی دستگاه سالم
+هیچ چیز چاپ نمی‌شود:</p>
+
+<pre><code>Get-PnpDevice | Where-Object { $_.Status -ne 'OK' } |
+  Select-Object Status, Class, FriendlyName, InstanceId, Problem |
+  Format-Table -AutoSize
+
+# و مخصوصاً برای هاب سرفیس:
+Get-PnpDevice -Class System | Where-Object { $_.FriendlyName -match 'Surface Serial Hub' } |
+  Select-Object Status, FriendlyName, InstanceId, Problem</code></pre>
+
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>چه می‌بینید</th><th>معنایش چیست</th></tr></thead>
+<tbody>
+<tr><td><code>Status Error</code> و <code>Problem 10</code></td>
+    <td>همان خطایی که این صفحه دربارهٔ آن است. هاب حاضر است ولی شروع نمی‌شود.</td></tr>
+<tr><td>هیچ خروجی‌ای ندارد</td>
+    <td class="ok">هاب سالم است.</td></tr>
+<tr><td><code>Problem 43</code></td>
+    <td>دستگاه شروع شده و بعد خطا داده — معمولاً تغذیهٔ برق، گاهی کابل یا کانکتور واقعاً
+        مشکل دارد.</td></tr>
+<tr><td><code>Problem 28</code></td>
+    <td>درایور نصب نیست. به‌جای ریست، بستهٔ فریمور/درایور سرفیس را نصب کنید.</td></tr>
+<tr><td>دو ردیف، یکی با <code>Status Unknown</code></td>
+    <td>کپی شبح — علت سوم بالا. دستگاه‌های پنهان را نمایش دهید و ردیف کهنه را حذف کنید.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>ریست کردن هاب — بخشی که معمولاً جواب می‌دهد</h2>
+
+<h3>۱. خاموشی واقعی، نه Restart</h3>
+<p>Restart این را پاک نمی‌کند، چون به‌خاطر Fast Startup و استندبای مدرن کرنل به خواب می‌رود
+و از نو مقداردهی نمی‌شود؛ یعنی وضعیت دستگاه زنده می‌ماند. کامل Shut down کنید، بعد دکمهٔ
+پاور را حدود ۲۰ ثانیه نگه دارید تا ریل خالی شود، و بعد روشن کنید. روی خیلی از دستگاه‌ها همین
+تنها هاب را برمی‌گرداند — و اگر برگشت، یعنی مشکل در وضعیت برق است نه درایور.</p>
+
+<h3>۲. دوباره اسکن کردن درخت دستگاه‌ها</h3>
+<p>در Device Manager: <em>Action → Scan for hardware changes</em>. معمولاً ردیف Surface Serial
+Hub بدون ریبوت وضعیتش عوض می‌شود. روی خط فرمان همان کار:</p>
+
+<pre><code>pnputil /scan-devices</code></pre>
+
+<h3>۳. حذف کپی شبح، بعد ری‌استارت هاب</h3>
+<pre><code># اول دستگاه‌های پنهان را نشان دهید: Device Manager → View → Show hidden devices
+# بعد برای هر نمونهٔ کهنهٔ Surface Serial Hub که در حال حاضر حاضر نیست:
+pnputil /remove-device "&lt;InstanceId&gt;"
+
+# و ری‌استارت نمونهٔ زنده:
+$hub = Get-PnpDevice | Where-Object { $_.FriendlyName -match 'Surface Serial Hub' -and $_.Status -eq 'Error' }
+$hub | ForEach-Object { Disable-PnpDevice -InstanceId $_.InstanceId -Confirm:$false }
+$hub | ForEach-Object { Enable-PnpDevice  -InstanceId $_.InstanceId -Confirm:$false }</code></pre>
+
+<div class="warn">
+  <p><strong>بستهٔ درایور را حذف نکنید</strong> (<code>pnputil /delete-driver</code>) وقتی
+  دستگاه در این وضعیت است. هاب مسیری است که تایپ‌کاور و قلم از آن حرف می‌زنند؛ حذف بسته
+  می‌تواند دستگاه را تا اجرای دوبارهٔ نصب‌کنندهٔ فریمور سرفیس بی‌کیبورد بگذارد.
+  <em>نمونهٔ دستگاه</em> را حذف کنید، نه درایور را.</p>
+</div>
+
+<h2>ابزار رایگان ترمیم</h2>
+
+<div class="cta">
+  <h2>همهٔ این کارها را یک‌جا انجام می‌دهد</h2>
+  <p>وضعیت زندهٔ FilterKeys و هر دستگاه غیرسالم را می‌خواند، کلیدهای رجیستری مربوطه را
+  پشتیبان می‌گیرد، Surface Serial Hub را ریست می‌کند و دقیقاً می‌نویسد چه چیزی را عوض کرد.
+  یک فایل <code>.bat</code> و یک اسکریپت PowerShell، بدون نصب.</p>
+  <a class="btn" href="https://github.com/soheil202420/surface-type-cover-fix/releases/latest">دانلود ابزار</a>
+  <p style="font-size:13.5px;color:var(--muted);margin-bottom:0">متن‌باز، مجوز MIT.
+  <a href="https://github.com/soheil202420/surface-type-cover-fix">اول اسکریپت را بخوانید</a>
+  اگر ترجیح می‌دهید — عمداً کوتاه است.</p>
+</div>
+
+<h2>وقتی کد ۱۰ مشکل درایور نیست</h2>
+
+<p>اگر هاب بعد از هر ریبوت برمی‌گردد و کد ۱۰ در چند دقیقه دوباره می‌آید، الگو به سخت‌افزار یا
+فریمور اشاره می‌کند نه وضعیت:</p>
+
+<ul>
+  <li><strong>فریمور.</strong> بستهٔ فریمور/درایور مخصوص مدل خودتان را از <em>اپ Surface</em>
+      مایکروسافت یا صفحهٔ دانلود همان مدل نصب کنید. ناسازگاری فریمور هاب، کد ۱۰ را قابل
+      تکرار می‌کند.</li>
+  <li><strong>کانکتور.</strong> پین‌های pogo روی کاور و تبلت را با الکل ایزوپروپیل تمیز کنید و
+      محکم جا بزنید. تماس ضعیف می‌تواند به‌صورت شکست شروع ظاهر شود، چون هاب هنگام شناسایی
+      ریست می‌شود.</li>
+  <li><strong>خود کاور.</strong> اگر هاب با کاور جدا سالم می‌ماند و فقط با اتصال آن خطا
+      می‌دهد، کاور دارد خطا را می‌کشد.</li>
+  <li><strong>خرابی واقعی سخت‌افزار.</strong> اگر هاب هرگز شروع نمی‌شود — با هر درایور، هر
+      فریمور و بعد از تخلیهٔ کامل برق — این خرابی سطح برد است و هیچ اسکریپتی درستش نمی‌کند.</li>
+</ul>
+
+<h2>پرسش‌های رایج</h2>
+
+<h3>نصب دوبارهٔ ویندوز درستش می‌کند؟</h3>
+<p>معمولاً نه، و چند ساعت وقت می‌برد. کد ۱۰ مشکل وضعیت یا فریمور است؛ نصب تمیز وضعیت را یک
+بار ریست می‌کند، پس خطا بعد از همان آپدیت برمی‌گردد. اول خاموشی واقعی و ریست دستگاه را
+امتحان کنید.</p>
+
+<h3>قلم هم همزمان از کار افتاد — این نشانه است؟</h3>
+<p>بله، و نشانهٔ مفیدی است. قلم و تایپ‌کاور از یک هاب استفاده می‌کنند. اگر هر دو با هم
+افتادند، هاب تنها توضیح است و کاور سالم است. اگر فقط کیبورد افتاد و قلم سالم است، به کاور و
+کانکتورش نگاه کنید.</p>
+
+<h3>Device Manager اصلاً Surface Serial Hub نشان نمی‌دهد</h3>
+<p>پس این خطای کد ۱۰ نیست. هابی که حتی زیر <em>Show hidden devices</em> ظاهر نمی‌شود، به
+مشکل اتصال فیزیکی یا بستهٔ درایور گمشده اشاره دارد — <a href="/fa/">راهنمای کامل</a> را
+ببینید.</p>
+
+<h3>در این فاصله از کیبورد روی صفحه استفاده کنم؟</h3>
+<p>بله: <em>Settings → Accessibility → Keyboard → On-screen keyboard</em> یا کلیدهای
+<code>Win</code>+<code>Ctrl</code>+<code>O</code>. این راه‌حل نیست، ولی تا وقتی مراحل را طی
+می‌کنید دستگاه را قابل استفاده نگه می‌دارد.</p>
+
+<h2>جزئیات بیشتر</h2>
+<ul>
+  <li><a href="/fa/">راهنمای کامل</a> — هر دو مشکل کنار هم، و چطور از هم تشخیص داده شوند.</li>
+  <li><a href="/fa/hold-keys/">کیبورد فقط با نگه داشتن کلید تایپ می‌کند</a> — مشکل FilterKeys،
+      که <em>این</em> یکی نیست.</li>
+  <li><a href="/serial-hub/">This page in English</a></li>
+</ul>
+
+<!-- member-block:start -->
+<section class="member" lang="fa" dir="rtl">
+  <h2>از تغییرات این ابزار باخبر شوید</h2>
+  <p class="member-sub">آپدیت‌های ویندوز هر چند ماه این مشکل را به شکل تازه‌ای برمی‌گردانند.
+  ایمیلتان را بگذارید تا فقط وقتی ابزار یا این صفحه به‌روز شد یک ایمیل کوتاه بگیرید — نه چیز
+  دیگری.</p>
+  <form id="member-form" data-lang="fa" method="post"
+        action="https://members.soheil.best/api/subscribe">
+    <div class="row">
+      <div class="field">
+        <label for="member-email-fash">ایمیل</label>
+        <input id="member-email-fash" name="email" type="email" required
+               autocomplete="email" inputmode="email" placeholder="you@example.com">
+      </div>
+      <div class="field">
+        <label for="member-fault-fash">کدام مشکل را داشتید؟</label>
+        <select id="member-fault-fash" name="fault">
+          <option value="">مطمئن نیستم / هر دو</option>
+          <option value="hold-keys">کیبورد فقط وقتی کلید را نگه می‌دارم تایپ می‌کند (FilterKeys)</option>
+          <option value="serial-hub">Surface Serial Hub / کد ۱۰</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="member-model-fash">مدل سرفیس (اختیاری)</label>
+        <input id="member-model-fash" name="model" type="text" maxlength="60"
+               placeholder="Surface Pro 7">
+      </div>
+    </div>
+    <button type="submit">مرا باخبر کن</button>
+    <p id="member-msg" class="member-msg" hidden></p>
+    <p class="member-fine">تأیید دومرحله‌ای: یک ایمیل برای تأیید می‌آید. بدون پیکسل ردیابی،
+    بدون دادن آدرس به کسی، لغو با یک کلیک.</p>
+  </form>
+</section>
+<!-- member-block:end -->
+
+</main>
+
+<footer class="wrap">
+  <p><strong>ترمیم کیبورد سرفیس</strong> — متن‌باز با مجوز MIT. کد و پیگیری مشکلات:
+  <a href="https://github.com/soheil202420/surface-type-cover-fix">github.com/soheil202420/surface-type-cover-fix</a></p>
+  <p>وابسته به مایکروسافت نیست. Surface علامت تجاری Microsoft Corporation است.
+  با مسئولیت خودتان استفاده کنید؛ قبل از اجرا اسکریپت را بخوانید.
+  · <a href="/fa/privacy/">حریم خصوصی</a></p>
+  <p style="font-size:12.5px">آخرین به‌روزرسانی ۲۰۲۶-۱۲-۲۵</p>
+</footer>
+<script src="/assets/member-form.js" defer></script>
+</body>
+</html>
