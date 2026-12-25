@@ -94,6 +94,7 @@
        border-radius:6px;padding:1px 8px;font-size:13px;font-family:var(--mono);
        background:var(--card);direction:ltr}
 </style>
+<link rel="stylesheet" href="/assets/member-form.css">
 </head>
 <body>
 
@@ -328,6 +329,39 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\Fix-SurfaceTypeCover.ps1 -
   <a href="https://github.com/soheil202420/surface-type-cover-fix">github.com/soheil202420/surface-type-cover-fix</a></p>
   <p>وابسته به مایکروسافت نیست. Surface علامت تجاری Microsoft Corporation است.
   با مسئولیت خودتان استفاده کنید؛ قبل از اجرا اسکریپت را بخوانید.</p>
+<!-- member-block:start -->
+<section class="member" lang="fa" dir="rtl">
+  <h2>از تغییرات این ابزار باخبر شوید</h2>
+  <p class="member-sub">آپدیت‌های ویندوز هر چند ماه این مشکل را به شکل تازه‌ای برمی‌گردانند. ایمیلتان را بگذارید تا فقط وقتی ابزار یا این صفحه به‌روز شد یک ایمیل کوتاه بگیرید — نه چیز دیگری.</p>
+  <form id="member-form" data-lang="fa" method="post"
+        action="https://members.soheil.best/api/subscribe">
+    <div class="row">
+      <div class="field">
+        <label for="member-email-fa">ایمیل</label>
+        <input id="member-email-fa" name="email" type="email" required
+               autocomplete="email" inputmode="email" placeholder="you@example.com">
+      </div>
+      <div class="field">
+        <label for="member-fault-fa">کدام مشکل را داشتید؟</label>
+        <select id="member-fault-fa" name="fault">
+          <option value="">مطمئن نیستم / هر دو</option>
+          <option value="hold-keys">کیبورد فقط وقتی کلید را نگه می‌دارم تایپ می‌کند (FilterKeys)</option>
+          <option value="serial-hub">Surface Serial Hub / کد ۱۰</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="member-model-fa">مدل سرفیس (اختیاری)</label>
+        <input id="member-model-fa" name="model" type="text" maxlength="60"
+               placeholder="Surface Pro 7">
+      </div>
+    </div>
+    <button type="submit">مرا باخبر کن</button>
+    <p id="member-msg" class="member-msg" hidden></p>
+    <p class="member-fine">تأیید دومرحله‌ای: یک ایمیل برای تأیید می‌آید. بدون پیکسل ردیابی، بدون دادن آدرس به کسی، لغو با یک کلیک.</p>
+  </form>
+</section>
+<!-- member-block:end -->
+
 </footer>
 
 <script type="application/ld+json">
@@ -389,5 +423,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\Fix-SurfaceTypeCover.ps1 -
   ]
 }
 </script>
+<script src="/assets/member-form.js" defer></script>
 </body>
 </html>
