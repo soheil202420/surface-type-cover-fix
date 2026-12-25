@@ -240,6 +240,53 @@ usable while you work through the steps.</p>
   <li><a href="/fa/serial-hub/">همین صفحه به فارسی</a></li>
 </ul>
 
+<!-- faq-jsonld -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "inLanguage": "en",
+      "url": "https://surface.soheil.best/serial-hub/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Will reinstalling Windows fix it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually not, and it costs hours. Code 10 is a state or firmware problem; a clean install resets the state once, so the fault often returns after the same update. Try the power cycle and device reset first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "My pen stopped working at the same time — is that a clue?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, and a useful one. The pen and the Type Cover share the hub. If both stopped together, the hub is the single explanation and the cover is fine. If only the keyboard stopped and the pen is fine, look at the cover and its connector instead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Device Manager shows no Surface Serial Hub at all",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Then this is not a Code 10 fault. With the cover attached, a hub that does not appear even under Show hidden devices points to a physical connection problem or a missing driver package."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use the on-screen keyboard meanwhile?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes: Settings, Accessibility, Keyboard, On-screen keyboard, or press Win+Ctrl+O. It is not a fix, but it keeps the machine usable while you work through the steps."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <!-- member-block:start -->
 <section class="member" lang="en">
   <h2>Get told when this tool changes</h2>
