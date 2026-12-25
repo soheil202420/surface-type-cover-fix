@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy — Surface Type Cover Fix</title>
+<meta name="description" content="What this site collects (an optional email address for the update list), where it is stored, who can see it, how long it is kept, and how to remove it in one click.">
+<link rel="canonical" href="https://surface.soheil.best/privacy/">
+<link rel="alternate" hreflang="en" href="https://surface.soheil.best/privacy/">
+<link rel="alternate" hreflang="fa" href="https://surface.soheil.best/fa/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://surface.soheil.best/privacy/">
+<meta name="robots" content="index,follow">
+<style>
+  :root{--bg:#fbfbfd;--fg:#14161a;--muted:#5c6470;--line:#e3e6ec;--accent:#0b6bcb;
+        --accent-soft:#eaf2fd;--ok:#0f7a4a;--card:#fff;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  @media (prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e8ebf0;--muted:#98a2b3;
+    --line:#242a34;--accent:#6cb0ff;--accent-soft:#16243a;--ok:#4ad295;--card:#141920}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+       font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  header{padding:18px 0;border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .brand{font-weight:700}
+  nav a{color:var(--accent);text-decoration:none;font-size:14px;margin-inline-start:16px}
+  h1{font-size:clamp(24px,4vw,32px);line-height:1.3;margin:34px 0 14px;letter-spacing:-.02em}
+  .lede{font-size:17px;color:var(--muted);margin:0 0 26px}
+  h2{font-size:19px;margin:32px 0 10px}
+  p,li{font-size:15.5px}
+  ul{padding-inline-start:22px}
+  li{margin:7px 0}
+  code{font-family:var(--mono);font-size:.88em;background:var(--accent-soft);padding:2px 6px;border-radius:5px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0}
+  .box p{margin:8px 0}
+  .ok{color:var(--ok);font-weight:600}
+  table{border-collapse:collapse;width:100%;font-size:14.5px;margin:18px 0}
+  th,td{border:1px solid var(--line);padding:9px 12px;text-align:start;vertical-align:top}
+  th{background:var(--accent-soft);font-weight:650}
+  footer{border-top:1px solid var(--line);margin-top:56px;padding:24px 0 36px;
+         color:var(--muted);font-size:13.5px}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">Surface Type Cover Fix</div>
+  <nav><a href="/">Full guide</a><a href="/privacy/" aria-current="page">Privacy</a>
+       <a href="/fa/privacy/" hreflang="fa" lang="fa">فارسی</a>
+       <a href="https://github.com/soheil202420/surface-type-cover-fix">GitHub</a></nav>
+</div></header>
+
+<main class="wrap">
+
+<h1>Privacy</h1>
+
+<p class="lede">Short version: the tool runs on your computer and sends nothing. The site has no
+analytics, no ads, no cookies for tracking. The only thing that leaves your browser is an email
+address — and only if you type one into the update form.</p>
+
+<div class="box">
+  <p><span class="ok">The repair tool does not talk to the network.</span> It reads local settings,
+  changes local settings, and prints what it did. It has no telemetry, no auto-update check, and no
+  phone-home. You can run it with the network cable unplugged.</p>
+</div>
+
+<h2>What is collected, and when</h2>
+
+<table>
+<thead><tr><th>Situation</th><th>What we get</th></tr></thead>
+<tbody>
+<tr><td>You just read the page</td><td>Nothing that reaches us. No analytics script, no
+    third-party fonts, no embedded video, no pixel.</td></tr>
+<tr><td>You download the tool</td><td>GitHub sees a download, as it does for any public repo. We do
+    not receive your identity from it.</td></tr>
+<tr><td>You submit the update form</td><td>Your email address, plus — only if you pick them — a
+    fault type (<code>hold-keys</code> or <code>serial-hub</code>) and an optional Surface model
+    you type yourself.</td></tr>
+</tbody>
+</table>
+
+<h2>The email list, in detail</h2>
+
+<ul>
+  <li><strong>It is optional and double opt-in.</strong> Submitting the form only creates a
+      <em>pending</em> row. You are on the list only after you click the link in the confirmation
+      email. If you never click, nothing is ever sent to you and the pending row expires.</li>
+  <li><strong>What we send:</strong> one short email when the tool or the explanation page changes.
+      Not a newsletter, not weekly, no advertisements, no affiliate links.</li>
+  <li><strong>Where it is stored:</strong> in a Cloudflare D1 database belonging to this project.
+      One row holds your address, the optional fault/model fields, a state, and timestamps.</li>
+  <li><strong>Who can see it:</strong> the project owner. It is not sold, rented, published, or
+      shared with any third party, and it is never used to build a profile of you.</li>
+  <li><strong>Delivery:</strong> the confirmation and update mails are sent through the mail
+      infrastructure of <code>darumon.ir</code>, the same owner's Iranian pharmacy-information
+      project. Only the address and the message body are passed to it.</li>
+  <li><strong>Removal:</strong> every email contains a one-click unsubscribe link, which works
+      without a login and without asking you to confirm again. It marks the row unsubscribed
+      immediately.</li>
+</ul>
+
+<div class="box">
+  <p><strong>Want your address deleted entirely, not just unsubscribed?</strong> Reply to any email
+  from the list and ask. There is no form for this because there does not need to be one — the list
+  is small enough to handle by hand, and a deletion removes the row.</p>
+</div>
+
+<h2>What is deliberately <em>not</em> done</h2>
+
+<ul>
+  <li>No Google Analytics, Plausible, Umami, or any other analytics.</li>
+  <li>No advertising or tracking pixels, including in the emails.</li>
+  <li>No cookies for tracking. The site sets none of its own.</li>
+  <li>No third-party fonts, CDNs, or widgets on these pages — everything is served from this
+      domain, so reading a page does not tell anyone else that you did.</li>
+  <li>No attempt to fingerprint your device, and no selling or sharing of any data.</li>
+</ul>
+
+<h2>Hosting, and what the network sees</h2>
+
+<p>The pages are static and served by GitHub Pages behind Cloudflare, which necessarily see the
+request (IP address, user agent, timestamp) to deliver them. That is ordinary web hosting and is
+governed by their policies, not something this project collects or has access to. The membership
+endpoint runs on Cloudflare Workers; it counts subscribe attempts per IP per hour to stop abuse,
+and those counters are hashes which are not published and expire.</p>
+
+<p>The scripts are open source, so all of this is checkable rather than promised:
+<a href="https://github.com/soheil202420/surface-type-cover-fix">the repository</a>.</p>
+
+<h2>Changes</h2>
+
+<p>If this policy changes, the change appears in the public repository's history and the date
+below is updated. There is no mailing about policy changes.</p>
+
+<p style="color:var(--muted);font-size:14px">Last updated 2026-12-25.
+See also <a href="/">the full guide</a> and
+<a href="/serial-hub/">the Serial Hub page</a>.</p>
+
+</main>
+
+<footer class="wrap">
+  <p><strong>Surface Type Cover Fix</strong> — open source, MIT licensed.
+  Source: <a href="https://github.com/soheil202420/surface-type-cover-fix">github.com/soheil202420/surface-type-cover-fix</a></p>
+  <p>Not affiliated with Microsoft. Surface is a trademark of Microsoft Corporation.
+  Use at your own risk; read the script before running it.
+  · <a href="/privacy/">Privacy</a></p>
+</footer>
+</body>
+</html>
