@@ -1,0 +1,100 @@
+/* Membership block styling.
+ *
+ * Uses the site's existing custom properties (--card, --line, --accent, --muted,
+ * --fg) so it inherits both the light and dark theme without duplicating the
+ * palette. Kept separate from the inline <style> only so all four pages can link
+ * the same file instead of each carrying a copy.
+ */
+.member {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin: 32px 0;
+}
+.member h2 {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+}
+.member .member-sub {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+.member .row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.member label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.member input[type="email"],
+.member select {
+  width: 100%;
+  padding: 11px 13px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.member input[type="email"]:focus,
+.member select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.member .field {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.member button {
+  font: inherit;
+  font-weight: 650;
+  font-size: 15px;
+  padding: 12px 22px;
+  color: #fff;
+  background: var(--accent);
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 22px;
+}
+.member button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.member-msg {
+  margin: 14px 0 0;
+  padding: 12px 15px;
+  border-radius: 9px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  background: var(--accent-soft);
+  border-inline-start: 3px solid var(--accent);
+}
+.member-msg.ok {
+  background: var(--accent-soft);
+  border-inline-start-color: var(--ok);
+  color: var(--ok);
+  font-weight: 500;
+}
+.member-msg.bad {
+  background: var(--accent-soft);
+  border-inline-start-color: var(--warn);
+  color: var(--warn);
+  font-weight: 500;
+}
+.member .member-fine {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
